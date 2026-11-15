@@ -10,11 +10,19 @@
     :root { color-scheme: light dark; }
     body { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; font: 1rem/1.6 system-ui, sans-serif; }
     h1 { font-size: 1.6rem; line-height: 1.25; } h2 { font-size: 1.1rem; margin-top: 1.75rem; }
-    hr { margin: 3rem 0; border: 0; border-top: 1px solid #8884; }
+    @supports selector(:has(*)) {
+      #fr { display: none; }
+      main:has(#fr:target, #fr :target) #fr { display: block; }
+      main:has(#fr:target, #fr :target) #en { display: none; }
+    }
+    @supports not selector(:has(*)) {
+      #fr { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #8884; }
+    }
   </style>
 </head>
 <body>
 <main>
+  <div id="en">
   <h1>Legal notice and privacy</h1>
   <p><a href="/">Back to lasu.dev</a> · <a href="#fr">Version française</a></p>
 
@@ -45,9 +53,10 @@
   <h2>Your rights</h2>
   <p>You can ask for access, correction, erasure or restriction, and you can object to processing, by writing to <a href="mailto:lasushin@proton.me">lasushin@proton.me</a>. You will get an answer within one month. You may also complain to a data protection authority; in France this is the <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
 
-  <hr>
-  <h1 id="fr" lang="fr">Mentions légales et confidentialité</h1>
-  <div lang="fr">
+  </div>
+  <div id="fr" lang="fr">
+  <h1 lang="fr">Mentions légales et confidentialité</h1>
+  <p><a href="/">Retour à lasu.dev</a> · <a href="#en">English version</a></p>
   <h2>Sites concernés</h2>
   <p>lasu.dev, y compris son blog et ses pages d’extensions de navigateur ; carboncost.me ; parsimony.lasu.dev ; isitai.lasu.dev ; grief.lasu.dev ; la5u.github.io/asteroids ; et le <a href="#epstein-fr">graphe des documents Epstein</a>. <a href="https://contracts.lasu.dev/privacy.html">Contract Signals</a> et <a href="https://caregraph.lasu.dev/about.html">CareGraph</a> ont leurs propres mentions.</p>
 
