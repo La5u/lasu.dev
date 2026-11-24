@@ -64,7 +64,8 @@ h2 {
     color: white;
     padding: 1rem;
     border: 1px solid darkslategray;
-    transition: transform 0.4s ease;
+    transition: transform 0.4s ease, border-color 0.25s ease;
+    align-content: start;
     width: 300px;
 }
 
@@ -443,3 +444,33 @@ body.recommendations-page {
     font-display: swap;
 }
 
+
+/* Full-bleed 16:9 banner at the top of data-science and project cards. */
+.project-card img.project-banner {
+    width: calc(100% + 2rem);
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    margin: -1rem -1rem 1rem;
+    border-bottom: 1px solid darkslategray;
+    filter: brightness(0.85);
+    transition: filter 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover,
+.project-card:focus-within {
+    border-color: #0ff;
+}
+
+.project-card:hover img.project-banner,
+.project-card:focus-within img.project-banner {
+    filter: none;
+    border-bottom-color: #0ff;
+}
+
+.project-card h3 img.title-icon {
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0 0.5rem 0 0;
+    vertical-align: middle;
+}
