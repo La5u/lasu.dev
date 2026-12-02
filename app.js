@@ -127,6 +127,11 @@ document.addEventListener('DOMContentLoaded', () => {
         element.textContent = new Date().getFullYear();
     });
 
+    const uncensoredTitle = document.getElementById('uncensored-title');
+    if (uncensoredTitle && Math.random() < 0.2) {
+        uncensoredTitle.textContent = 'Unc*nsored YouTube';
+    }
+
     const projectCards = document.querySelectorAll('.project-card');
     if (!prefersReducedMotion && 'IntersectionObserver' in window) {
         projectCards.forEach(card => card.classList.add('project-card--pending'));

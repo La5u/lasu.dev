@@ -474,3 +474,11 @@ body.recommendations-page {
     margin: 0 0.5rem 0 0;
     vertical-align: middle;
 }
+
+.project-card h3 img.title-wordmark {
+    width: auto;
+    height: 0.9em;
+    margin: 0;
+    vertical-align: middle;
+    image-rendering: pixelated;
+}
