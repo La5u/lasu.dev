@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 def serve(route):
     url = urlsplit(route.request.url)
     path = (ROOT / (url.path.lstrip("/") or "index.html")).resolve()
+    if path.is_dir():
+        path = path / "index.html"
     if url.hostname == "portfolio.test" and path.is_relative_to(ROOT) and path.is_file():
         route.fulfill(path=path)
     else:
@@ -37,10 +39,21 @@ def check(browser, width):
         assert page.locator("#name").inner_text() == "Lasu Shin"
         page.locator("#motion").click()
 
-    page.locator(".explore").click()
-    assert page.url.endswith("#data-science")
+    nav = page.locator(".portfolio-nav")
+    assert nav.is_hidden()
+    assert page.locator(".extension-list a").count() == 3
+    assert page.locator(".featured article").count() == 3
+    assert page.locator(".small-item").count() == 0
+    boundary = page.locator("#particles-js").evaluate("el => Math.ceil(el.getBoundingClientRect().bottom)")
+    for delta, state in [(-1, "hidden"), (0, "visible"), (50, "visible"), (-1, "hidden"), (0, "visible")]:
+        page.evaluate("y => window.scrollTo(0, y)", boundary + delta)
+        page.evaluate("() => new Promise(resolve => requestAnimationFrame(resolve))")
+        nav.wait_for(state=state)
+        if state == "visible":
+            assert nav.bounding_box()["y"] == 0
+
     for card in page.locator(".featured article").all():
-        card.scroll_into_view_if_needed()
+        card.evaluate("el => el.scrollIntoView({block: 'center'})")
         assert card.evaluate("""card => {
             const rect = card.getBoundingClientRect();
             const link = document.elementFromPoint(rect.x + 30, rect.y + 30).closest("a");
@@ -48,7 +61,7 @@ def check(browser, width):
         }"""), width
 
     for link in page.locator(".project-links a").all():
-        link.scroll_into_view_if_needed()
+        link.evaluate("el => el.scrollIntoView({block: 'center'})")
         assert link.evaluate("""link => {
             const r = link.getBoundingClientRect();
             return document.elementFromPoint(r.x + r.width/2, r.y + r.height/2)
@@ -58,6 +71,16 @@ def check(browser, width):
     assert page.evaluate("""() => [document.documentElement, ...document.querySelectorAll(
         ".intro, article, .project-grid"
     )].every(e => e.scrollWidth <= e.clientWidth + 1)"""), width
+    for route, count in [("projects", 19), ("extensions", 5), ("dataviz", 4), ("math", 3)]:
+        page.locator(f'.portfolio-nav a[href="/{route}/"]').click()
+        page.wait_for_url(f"https://portfolio.test/{route}/")
+        assert page.locator("article").count() == count
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, width)
+        page.evaluate("""() => Promise.all(Array.from(document.images, img => {
+            img.loading = 'eager';
+            return img.decode();
+        }))""")
+        assert page.locator(".portfolio-nav").is_visible()
     assert not errors, (width, errors)
     page.close()
 

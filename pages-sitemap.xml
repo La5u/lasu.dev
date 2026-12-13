@@ -28,4 +28,16 @@
     <loc>https://lasu.dev/related-communities/</loc>
     <lastmod>2026-12-13</lastmod>
   </url>
+  <url>
+    <loc>https://lasu.dev/math/</loc>
+  </url>
+  <url>
+    <loc>https://lasu.dev/dataviz/</loc>
+  </url>
+  <url>
+    <loc>https://lasu.dev/projects/</loc>
+  </url>
+  <url>
+    <loc>https://lasu.dev/extensions/</loc>
+  </url>
 </urlset>

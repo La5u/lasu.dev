@@ -41,29 +41,28 @@
     </script>
 </head>
 <body>
+    <header class="hero">
+        <div id="particles-js" aria-hidden="true"></div>
+        <div class="intro">
+            <h1 id="name" class="random-font">Lasu Shin</h1>
+            <p class="subtitle">Data Scientist</p>
+        </div>
+        <button type="button" id="motion" hidden>Pause motion</button>
+    </header>
+    <nav class="portfolio-nav" aria-label="Main">
+        <a href="/" aria-current="page">Home</a>
+        <a href="/projects/">Projects</a>
+        <a href="/dataviz/">Data viz</a>
+        <a href="/extensions/">Extensions</a>
+        <a href="/math/">Math</a>
+        <a href="/blog/">Blog</a>
+    </nav>
     <main class="container">
-        <header class="hero">
-            <div id="particles-js" aria-hidden="true"></div>
-            <div class="intro">
-                <h1 id="name" class="random-font">Lasu Shin</h1>
-                <p class="subtitle">Data Scientist</p>
-                <p>I turn messy public data into interactive tools. I also build browser extensions to fix things that annoy me.</p>
-                <nav aria-label="Portfolio">
-                    <a class="explore" href="#data-science">View projects ↓</a>
-                    <a href="#extensions">Extensions</a>
-                    <a href="/blog/">Blog</a>
-                </nav>
-                <nav aria-label="Contact">
-                    <a href="https://github.com/La5u">GitHub</a>
-                    <a href="https://linkedin.com/in/lasushin">LinkedIn</a>
-                    <a href="mailto:lasushin@proton.me">Email</a>
-                </nav>
-            </div>
-            <button type="button" id="motion" hidden>Pause motion</button>
-        </header>
-
         <section aria-labelledby="data-science">
-        <h2 id="data-science">Featured work</h2>
+        <div class="section-title">
+            <h2 id="data-science">Featured work</h2>
+            <a href="/projects/">All projects →</a>
+        </div>
         <div class="project-grid featured">
             <article class="project-card">
                 <img class="project-banner" src="assets/projects/contract-signals.webp" width="600" height="338" alt="Contract Signals table of procurement records" loading="lazy" decoding="async">
@@ -94,10 +93,12 @@
             </article>
         </div>
         </section>
-
-        <section aria-labelledby="projects">
-        <h2 id="projects">More projects</h2>
-        <div class="project-grid">
+        <section aria-labelledby="visualizations">
+        <div class="section-title">
+            <h2 id="visualizations">Data visualizations</h2>
+            <a href="/dataviz/">All charts →</a>
+        </div>
+        <div class="project-grid charts">
             <article class="project-card">
                 <img class="project-banner" src="assets/projects/carboncost.webp" width="600" height="338" alt="Carbon Cost: the carbon cost of everyday things" loading="lazy" decoding="async">
                 <h3 class="text-title"><img class="title-icon" src="assets/projects/carboncost-icon.svg" width="50" height="50" alt="" loading="lazy" decoding="async">Carbon Cost</h3>
@@ -117,184 +118,30 @@
                     <a class="github-link" href="https://github.com/La5u/Parsimony" target="_blank" rel="noreferrer" aria-label="Parsimony GitHub repository"><span class="sr-only">GitHub</span></a>
                 </div>
             </article>
-            <article class="project-card">
-                <img class="project-banner" src="assets/projects/isitai.webp" width="600" height="338" alt="Photographs and AI images from Is It AI?" loading="lazy" decoding="async">
-                <h3 class="text-title"><img class="title-icon" src="assets/projects/isitai-icon.svg" width="50" height="50" alt="" loading="lazy" decoding="async"><img class="title-wordmark" src="assets/projects/isitai-title.svg" width="124" height="20" alt="Is It AI?" loading="lazy" decoding="async"></h3>
-                <p>Can you tell the difference between photographs and AI slop?</p>
-                <div class="project-links">
-                    <a href="https://isitai.lasu.dev" target="_blank" rel="noreferrer">Take the quiz</a>
-                </div>
-            </article>
-            <article class="project-card">
-                <img class="project-banner" src="assets/projects/grief.webp" width="600" height="338" alt="A frame from the Grief level" loading="lazy" decoding="async">
-                <h3 class="text-title"><img class="title-icon" src="assets/projects/grief-icon.svg" width="50" height="50" alt="" loading="lazy" decoding="async">Grief deaths</h3>
-                <p>Finds every death in the livestreams of Grief's verification.</p>
-                <div class="project-links">
-                    <a href="https://grief.lasu.dev" target="_blank" rel="noreferrer">View the analysis</a>
-                    <span class="project-link-soon">Preview</span>
-                </div>
-            </article>
-            <article class="project-card">
-                <img class="project-banner" src="assets/projects/legalrag.webp" width="600" height="338" alt="LegalRAG answering a question about Korean civil law" loading="lazy" decoding="async">
-                <h3 class="text-title">LegalRAG</h3>
-                <p>Ask questions about Korean law and get cited answers, fully offline.</p>
-                <div class="project-links">
-                    <a class="github-link" href="https://github.com/La5u/LegalRAG" target="_blank" rel="noreferrer" aria-label="LegalRAG GitHub repository"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="project-card">
-                <img class="project-banner" src="assets/projects/hyprmosaic.webp" width="600" height="338" alt="Nine workspace wallpapers in a 3x3 grid" loading="lazy" decoding="async">
-                <h3 class="text-title">hyprmosaic</h3>
-                <p>A Hyprland plugin with per-workspace wallpapers and swipeable workspace grids.</p>
-                <div class="project-links">
-                    <a class="github-link" href="https://github.com/La5u/hyprmosaic" target="_blank" rel="noreferrer" aria-label="hyprmosaic GitHub repository"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="project-card">
-                <img class="project-banner" src="assets/projects/epstein.webp" width="600" height="338" alt="Network graph of the Epstein files" loading="lazy" decoding="async">
-                <h3 class="text-title">Epstein files graph</h3>
-                <p>A graph of the people, places and emails in the released Epstein files.</p>
-                <div class="project-links">
-                    <span class="project-link-soon">Coming soon</span>
-                </div>
-            </article>
         </div>
         </section>
 
         <section aria-labelledby="extensions">
-        <h2 id="extensions">Extensions</h2>
-
-        <div class="project-grid">
-            <article class="project-card">
-                <img src="assets/uncensored.png" width="50" height="50" alt="Uncensored YouTube icon" loading="lazy" decoding="async">
-                <h3 id="uncensored-title">Uncensored YouTube</h3>
-                <p>Restores censored English words in YouTube captions using context and local audio inference. Fully local and open-source.</p>
-                <div class="project-links">
-                    <a href="uncensored/">Details</a>
-                    <a href="https://chromewebstore.google.com/detail/uncensored-youtube/mbclkeohmlkedanbdcinenopclibbjko" target="_blank" rel="noreferrer">Chrome</a>
-                    <a href="https://addons.mozilla.org/en-US/firefox/addon/uncensored/" target="_blank" rel="noreferrer">Firefox</a>
-                    <a class="github-link" href="https://github.com/La5u/Uncensored-Youtube" target="_blank" rel="noreferrer" aria-label="Uncensored YouTube GitHub repository"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="project-card">
-                <img class="invert-icon" src="clearframe.png" width="50" height="50" alt="ClearFrame icon" loading="lazy" decoding="async">
-                <h3>ClearFrame</h3>
-                <p>A browser extension that highlights biased or loaded language and shows neutral alternatives.</p>
-                <div class="project-links">
-                    <a href="clearframe/">Details</a>
-                    <a href="https://chromewebstore.google.com/detail/clearframe/nkijmgimgocgagenbmgjjchaepjlcked" target="_blank" rel="noreferrer">Chrome</a>
-                    <a href="https://addons.mozilla.org/en-US/firefox/addon/clearframe/" target="_blank" rel="noreferrer">Firefox</a>
-                    <a class="github-link" href="https://github.com/La5u/clearframe" target="_blank" rel="noreferrer" aria-label="ClearFrame GitHub repository"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="project-card">
-                <img src="related-communities/assets/icon-tile.webp?v=020" width="50" height="50" alt="Similar Subreddits for Reddit icon" loading="lazy" decoding="async">
-                <h3>Similar Subreddits for Reddit</h3>
-                <p>Discover similar subreddits in the Reddit sidebar and explore how communities connect in an interactive graph.</p>
-                <div class="project-links">
-                    <a href="related-communities/">Details</a>
-                    <a href="https://chromewebstore.google.com/detail/similar-subreddits-for-re/chapcchdkmhkclkgkpnmomncgbpeebmo" target="_blank" rel="noreferrer">Chrome</a>
-                    <a href="https://addons.mozilla.org/en-US/firefox/addon/similar-subreddits/" target="_blank" rel="noreferrer">Firefox</a>
-                    <a class="github-link" href="https://github.com/La5u/reddit-suggestions" target="_blank" rel="noreferrer" aria-label="Similar Subreddits for Reddit GitHub repository"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="project-card">
-                <img src="word-lookup/assets/icon-tile.webp" width="50" height="50" alt="Word Lookup icon" loading="lazy" decoding="async">
-                <h3>Word Lookup</h3>
-                <p>Look up words without leaving the page.</p>
-                <div class="project-links">
-                    <a href="word-lookup/">Details</a>
-                    <a href="https://chromewebstore.google.com/detail/word-lookup/fmkaeiligcgpdmmblhkjangciejijpco" target="_blank" rel="noreferrer">Chrome</a>
-                    <a href="https://addons.mozilla.org/en-US/firefox/addon/word_lookup/" target="_blank" rel="noreferrer">Firefox</a>
-                    <a class="github-link" href="https://github.com/La5u/word-lookup" target="_blank" rel="noreferrer" aria-label="Word Lookup GitHub repository"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="project-card">
-                <img src="rsc.webp" width="50" height="50" alt="Right-Side-Comments extension icon" loading="lazy" decoding="async">
-                <h3>Right-Side-Comments</h3>
-                <p>An extension for putting YouTube comments in place of recommendations.</p>
-                <div class="project-links">
-                    <a href="right-side-comments/">Details</a>
-
-                    <a href="https://addons.mozilla.org/en-US/firefox/addon/right-side-comments/" target="_blank" rel="noreferrer">Firefox</a>
-
-                    <a href="https://chromewebstore.google.com/detail/right-side-comments/dbbdaiekbopmfbjdchgggfeabapnacnh" target="_blank" rel="noreferrer">Chrome</a>
-                    <a class="github-link" href="https://github.com/La5u/Right-Side-Comments" target="_blank" rel="noreferrer" aria-label="Right-Side-Comments GitHub repository"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
+        <div class="section-title">
+            <h2 id="extensions">Extensions</h2>
+            <a href="/extensions/">All extensions →</a>
+        </div>
+        <div class="extension-list">
+            <a href="/right-side-comments/"><img src="/rsc.webp" width="44" height="44" alt="" loading="lazy">Right Side Comments</a>
+            <a href="/uncensored/"><img src="/assets/uncensored.png" width="44" height="44" alt="" loading="lazy">Uncensored YouTube</a>
+            <a href="/related-communities/"><img src="/related-communities/assets/icon-tile.webp?v=020" width="44" height="44" alt="" loading="lazy">Similar Subreddits</a>
         </div>
         </section>
 
-        <section aria-labelledby="small-things">
-        <h2 id="small-things">Small things</h2>
-
-        <div class="small-grid">
-            <article class="small-item">
-                <h3>Just One More Prompt</h3>
-                <p>A music video by Claude, every frame drawn in code.</p>
-                <div class="project-links">
-                    <a href="https://youtu.be/oj2pAPeWn74" target="_blank" rel="noreferrer">Watch</a>
-                    <a class="github-link" href="https://github.com/La5u/just-one-more-prompt" target="_blank" rel="noreferrer" aria-label="Just One More Prompt on GitHub"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="small-item">
-                <h3>Asteroids Game</h3>
-                <p>Shoot down asteroids before you explode!!</p>
-                <div class="project-links">
-                    <a href="https://la5u.github.io/asteroids" target="_blank" rel="noreferrer">Play</a>
-                    <a class="github-link" href="https://github.com/La5u/asteroids" target="_blank" rel="noreferrer" aria-label="Asteroids Game on GitHub"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="small-item">
-                <h3>Moodle Quiz Shortcuts</h3>
-                <p>Keyboard shortcuts for Moodle quizzes.</p>
-                <div class="project-links">
-                    <a href="https://greasyfork.org/en/scripts/524310" target="_blank" rel="noreferrer">GreasyFork</a>
-                    <a class="github-link" href="https://github.com/La5u/Moodle-Quiz-Shortcuts" target="_blank" rel="noreferrer" aria-label="Moodle Quiz Shortcuts on GitHub"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="small-item">
-                <h3>Fong Foundation website</h3>
-                <p>A static website for a non-profit organization, hosted using Cloudflare Pages.</p>
-                <div class="project-links">
-                    <a href="https://fongfoundation.org" target="_blank" rel="noreferrer">Live</a>
-                </div>
-            </article>
-            <article class="small-item">
-                <h3>no-ai-attribution</h3>
-                <p>Git hooks that stop AI coding tools from crediting themselves in your commits.</p>
-                <div class="project-links">
-                    <a class="github-link" href="https://github.com/La5u/no-ai-attribution" target="_blank" rel="noreferrer" aria-label="no-ai-attribution on GitHub"><span class="sr-only">GitHub</span></a>
-                </div>
-            </article>
-            <article class="small-item">
-                <h3>grid-swipe</h3>
-                <p>Three-finger swipes across a 3x3 AeroSpace workspace grid on macOS.</p>
-                <div class="project-links">
-                    <a href="https://gist.github.com/La5u/e80f98a02348253df653d6cd72dcdb08" target="_blank" rel="noreferrer">Gist</a>
-                </div>
-            </article>
-            <article class="small-item">
-                <h3>OCR clipboard</h3>
-                <p>Replace an image on the clipboard with its text, using Tesseract.</p>
-                <div class="project-links">
-                    <a href="https://gist.github.com/La5u/edfdfd0ae54f1cbd57301c56dee2b7c9" target="_blank" rel="noreferrer">Gist</a>
-                </div>
-            </article>
-            <article class="small-item">
-                <h3>HAR to yt-dlp</h3>
-                <p>Turn a browser request saved as HAR into a yt-dlp download.</p>
-                <div class="project-links">
-                    <a href="https://gist.github.com/La5u/b1320caffdcc311e9620a27c896a7b97" target="_blank" rel="noreferrer">Gist</a>
-                </div>
-            </article>
-            <article class="small-item">
-                <h3>Notepad++ by default</h3>
-                <p>Make Windows 11 open Notepad files with Notepad++.</p>
-                <div class="project-links">
-                    <a href="https://gist.github.com/La5u/9ab055b383d21c2e32ecc87a908fe10e" target="_blank" rel="noreferrer">Gist</a>
-                </div>
-            </article>
+        <section aria-labelledby="math">
+        <div class="section-title">
+            <h2 id="math">Mathematics</h2>
+            <a href="/math/">All research →</a>
+        </div>
+        <div class="research-list">
+            <a href="/math/#erdos-7"><span>Erdős #7</span> Odd covering systems <span aria-hidden="true">→</span></a>
+            <a href="/math/#erdos-709"><span>Erdős #709</span> Distinct multiples of an arbitrary set <span aria-hidden="true">→</span></a>
+            <a href="/math/#erdos-711"><span>Erdős #711</span> Distinct multiples of consecutive integers <span aria-hidden="true">→</span></a>
         </div>
         </section>
 

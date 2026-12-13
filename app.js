@@ -4,6 +4,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const motion = document.getElementById('motion');
     const animationContainer = document.getElementById('particles-js');
+    const nav = document.querySelector('.portfolio-nav');
+    function updateNav() {
+        nav.classList.toggle('revealed', animationContainer.getBoundingClientRect().bottom <= 0);
+    }
+    updateNav();
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav);
+
     const animate = !prefersReducedMotion && !saveData;
     let paused = false;
     let finishName = () => {};
@@ -166,9 +174,4 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-current-year]').forEach(element => {
         element.textContent = new Date().getFullYear();
     });
-
-    const uncensoredTitle = document.getElementById('uncensored-title');
-    if (uncensoredTitle && Math.random() < 0.2) {
-        uncensoredTitle.textContent = 'Unc*nsored YouTube';
-    }
 });
