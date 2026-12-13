@@ -31,13 +31,14 @@ def check(browser, width):
     page.route("**/*", serve)
     page.set_default_timeout(4000)
     page.goto("https://portfolio.test/")
+    assert not page.locator(".hero button, a[href='/dataviz/']").count()
+    assert page.locator("#particles-js").bounding_box()["height"] == 844
     if reduced:
-        assert page.locator("#motion").is_hidden()
         assert not page.locator("canvas").count()
     else:
-        page.locator("#motion").click()
-        assert page.locator("#name").inner_text() == "Lasu Shin"
-        page.locator("#motion").click()
+        page.locator("#particles-js canvas").wait_for(state="visible")
+    assert page.evaluate("""() => [...document.querySelectorAll('.project-card')]
+        .every(card => card.offsetWidth <= 300)""")
 
     nav = page.locator(".portfolio-nav")
     assert nav.is_hidden()
@@ -71,7 +72,7 @@ def check(browser, width):
     assert page.evaluate("""() => [document.documentElement, ...document.querySelectorAll(
         ".intro, article, .project-grid"
     )].every(e => e.scrollWidth <= e.clientWidth + 1)"""), width
-    for route, count in [("projects", 19), ("extensions", 5), ("dataviz", 4), ("math", 3)]:
+    for route, count in [("projects", 19), ("extensions", 5), ("math", 3)]:
         page.locator(f'.portfolio-nav a[href="/{route}/"]').click()
         page.wait_for_url(f"https://portfolio.test/{route}/")
         assert page.locator("article").count() == count

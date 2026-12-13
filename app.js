@@ -2,7 +2,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = navigator.connection && navigator.connection.saveData;
 
-    const motion = document.getElementById('motion');
     const animationContainer = document.getElementById('particles-js');
     const nav = document.querySelector('.portfolio-nav');
     function updateNav() {
@@ -13,55 +12,27 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('resize', updateNav);
 
     const animate = !prefersReducedMotion && !saveData;
-    let paused = false;
-    let finishName = () => {};
 
-    if (animate && motion && animationContainer) {
-        let setRunning;
-        let visible = true;
-        const update = () => setRunning?.(visible && !paused);
-        motion.addEventListener('click', () => {
-            paused = !paused;
-            motion.textContent = paused ? 'Resume motion' : 'Pause motion';
-            finishName();
-            update();
-        });
-        if (Math.random() < 0.5 && window.startBounceAnimation) {
-            let stop = window.startBounceAnimation(animationContainer);
-            setRunning = running => {
-                if (running && !stop) stop = window.startBounceAnimation(animationContainer);
-                if (!running && stop) {
-                    stop();
-                    stop = null;
-                }
-            };
-            motion.hidden = false;
-        } else if (window.particlesConfig) {
-            const script = document.createElement('script');
-            script.src = 'assets/vendor/particles.min.js';
-            script.onload = () => {
-                window.particlesConfig.particles.number.value = window.innerWidth < 768 ? 40 : 70;
-                particlesJS('particles-js', window.particlesConfig);
+    if (animate && Math.random() < 0.5 && window.startBounceAnimation) {
+        window.startBounceAnimation(animationContainer);
+    } else if (animate && window.particlesConfig) {
+        const script = document.createElement('script');
+        script.src = 'assets/vendor/particles.min.js';
+        script.onload = () => {
+            window.particlesConfig.particles.number.value = window.innerWidth < 768 ? 40 : 70;
+            particlesJS('particles-js', window.particlesConfig);
+            if ('IntersectionObserver' in window) {
                 const { fn } = window.pJSDom[0].pJS;
                 let active = true;
-                setRunning = running => {
-                    if (running === active) return;
-                    active = running;
-                    if (running) fn.vendors.draw();
+                new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting === active) return;
+                    active = entry.isIntersecting;
+                    if (active) fn.vendors.draw();
                     else cancelAnimationFrame(fn.drawAnimFrame);
-                };
-                motion.hidden = false;
-                update();
-            };
-            document.head.append(script);
-        }
-        if ('IntersectionObserver' in window) {
-            new IntersectionObserver(([entry]) => {
-                visible = entry.isIntersecting;
-                if (!visible) finishName();
-                update();
-            }).observe(animationContainer);
-        }
+                }).observe(animationContainer);
+            }
+        };
+        document.head.append(script);
     }
 
     // Self-hosted fonts (assets/fonts) so every device sees the same distinct set.
@@ -143,16 +114,13 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         let timer;
-        let finished = false;
-        finishName = () => {
-            finished = true;
+        function finishName() {
             clearInterval(timer);
             nameElement.textContent = text;
             nameElement.removeAttribute('aria-label');
-        };
+        }
 
         function animateName() {
-            if (finished) return;
             let tick = 0;
             timer = setInterval(() => {
                 if (tick === letters.length * 2) {
