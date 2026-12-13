@@ -6,6 +6,7 @@ timeZone = "Asia/Seoul"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 enableGitInfo = true
+disableKinds = ["taxonomy", "term", "section"]
 
 # Use the source file's modification time as the automatic “Updated” date.
 [frontmatter]
