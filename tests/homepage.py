@@ -43,9 +43,19 @@ def check(browser, width):
     nav = page.locator(".portfolio-nav")
     assert nav.is_hidden()
     assert page.locator(".extension-list a").count() == 3
-    assert page.locator(".featured article").count() == 3
+    for section in ("data-science", "projects"):
+        cards = page.locator(f'section[aria-labelledby="{section}"] article')
+        assert cards.count() == 4
+        columns = cards.evaluate_all("els => new Set(els.map(e => e.offsetLeft)).size")
+        assert columns == (4 if width > 1088 else 2 if width > 608 else 1)
+    source = page.locator(".hidden-source-link")
+    assert source.evaluate("el => getComputedStyle(el).color") == "rgb(0, 0, 0)"
+    source.focus()
+    assert source.evaluate("el => getComputedStyle(el).color") == "rgb(255, 255, 255)"
+    source.blur()
+    page.evaluate("window.scrollTo(0, 0)")
     assert page.locator(".small-item").count() == 0
-    boundary = page.locator("#particles-js").evaluate("el => Math.ceil(el.getBoundingClientRect().bottom)")
+    boundary = page.locator("#particles-js").evaluate("el => Math.ceil(el.offsetHeight)")
     for delta, state in [(-1, "hidden"), (0, "visible"), (50, "visible"), (-1, "hidden"), (0, "visible")]:
         page.evaluate("y => window.scrollTo(0, y)", boundary + delta)
         page.evaluate("() => new Promise(resolve => requestAnimationFrame(resolve))")

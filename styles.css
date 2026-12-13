@@ -11,8 +11,15 @@ body {
     background-color: black;
 }
 
-.container > section, .catalogue {
+.container > section {
+    max-width: calc(1200px + 10.5rem);
+}
+
+.catalogue {
     max-width: 66rem;
+}
+
+.container > section, .catalogue {
     margin-inline: auto;
     padding-inline: clamp(1rem, 4vw, 3rem);
 }
@@ -55,6 +62,36 @@ h2 {
     justify-content: center;
     gap: 1.5rem;
     margin-bottom: 4rem;
+}
+
+.container .featured {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 300px));
+}
+
+@media (max-width: 68rem) {
+    .container .featured {
+        grid-template-columns: repeat(2, minmax(0, 300px));
+    }
+}
+
+@media (max-width: 38rem) {
+    .container .featured {
+        grid-template-columns: minmax(0, 300px);
+    }
+}
+
+.hidden-source-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: #000;
+    text-decoration: none;
+}
+
+.hidden-source-link:hover,
+.hidden-source-link:focus-visible {
+    color: white;
+    text-decoration: underline;
 }
 
 .project-card {
