@@ -2,18 +2,57 @@ document.addEventListener('DOMContentLoaded', () => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = navigator.connection && navigator.connection.saveData;
 
-    if (!prefersReducedMotion && !saveData) {
-        const animationContainer = document.getElementById('particles-js');
-        if (Math.random() < 0.5 && animationContainer && window.startBounceAnimation) {
-            window.startBounceAnimation(animationContainer);
-        } else if (animationContainer && window.particlesConfig) {
+    const motion = document.getElementById('motion');
+    const animationContainer = document.getElementById('particles-js');
+    const animate = !prefersReducedMotion && !saveData;
+    let paused = false;
+    let finishName = () => {};
+
+    if (animate && motion && animationContainer) {
+        let setRunning;
+        let visible = true;
+        const update = () => setRunning?.(visible && !paused);
+        motion.addEventListener('click', () => {
+            paused = !paused;
+            motion.textContent = paused ? 'Resume motion' : 'Pause motion';
+            finishName();
+            update();
+        });
+        if (Math.random() < 0.5 && window.startBounceAnimation) {
+            let stop = window.startBounceAnimation(animationContainer);
+            setRunning = running => {
+                if (running && !stop) stop = window.startBounceAnimation(animationContainer);
+                if (!running && stop) {
+                    stop();
+                    stop = null;
+                }
+            };
+            motion.hidden = false;
+        } else if (window.particlesConfig) {
             const script = document.createElement('script');
             script.src = 'assets/vendor/particles.min.js';
             script.onload = () => {
                 window.particlesConfig.particles.number.value = window.innerWidth < 768 ? 40 : 70;
                 particlesJS('particles-js', window.particlesConfig);
+                const { fn } = window.pJSDom[0].pJS;
+                let active = true;
+                setRunning = running => {
+                    if (running === active) return;
+                    active = running;
+                    if (running) fn.vendors.draw();
+                    else cancelAnimationFrame(fn.drawAnimFrame);
+                };
+                motion.hidden = false;
+                update();
             };
             document.head.append(script);
+        }
+        if ('IntersectionObserver' in window) {
+            new IntersectionObserver(([entry]) => {
+                visible = entry.isIntersecting;
+                if (!visible) finishName();
+                update();
+            }).observe(animationContainer);
         }
     }
 
@@ -41,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
     const nameElement = document.getElementById('name');
 
-    if (!prefersReducedMotion && nameElement) {
+    if (animate && nameElement) {
         const text = nameElement.textContent;
         nameElement.setAttribute('aria-label', text);
         nameElement.textContent = '';
@@ -95,25 +134,26 @@ document.addEventListener('DOMContentLoaded', () => {
             span.style.transform = `translateY(${shift}em)`;
         }
 
+        let timer;
+        let finished = false;
+        finishName = () => {
+            finished = true;
+            clearInterval(timer);
+            nameElement.textContent = text;
+            nameElement.removeAttribute('aria-label');
+        };
+
         function animateName() {
-            if (Math.random() < 0.5) {
-                // Change one letter at a time, sweeping left to right.
-                letters.forEach(span => setFont(span, pickFont()));
-                let nextLetter = 0;
-                window.setInterval(() => {
-                    const span = letters[nextLetter];
-                    nextLetter = (nextLetter + 1) % letters.length;
-                    setFont(span, pickFont(span.dataset.font));
-                }, 150);
-            } else {
-                // Change the whole name at once every so often.
-                const changeAll = () => {
-                    const index = pickFont(letters[0].dataset.font);
-                    letters.forEach(span => setFont(span, index));
-                };
-                changeAll();
-                window.setInterval(changeAll, 1600);
-            }
+            if (finished) return;
+            let tick = 0;
+            timer = setInterval(() => {
+                if (tick === letters.length * 2) {
+                    finishName();
+                    return;
+                }
+                const span = letters[tick++ % letters.length];
+                setFont(span, pickFont(span.dataset.font));
+            }, 150);
         }
 
         // Glyphs can only be measured once their fonts have loaded.
@@ -130,21 +170,5 @@ document.addEventListener('DOMContentLoaded', () => {
     const uncensoredTitle = document.getElementById('uncensored-title');
     if (uncensoredTitle && Math.random() < 0.2) {
         uncensoredTitle.textContent = 'Unc*nsored YouTube';
-    }
-
-    const projectCards = document.querySelectorAll('.project-card');
-    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
-        projectCards.forEach(card => card.classList.add('project-card--pending'));
-
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('project-card--visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        });
-
-        projectCards.forEach(card => observer.observe(card));
     }
 });
