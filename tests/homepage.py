@@ -30,6 +30,9 @@ def check(browser, width):
     page.on("requestfailed", lambda request: errors.append(request.url))
     page.route("**/*", serve)
     page.set_default_timeout(4000)
+    # A returning visitor may have cached the previous layout for four hours.
+    page.route("https://portfolio.test/styles.css", lambda route: route.abort())
+    page.route("https://portfolio.test/app.js", lambda route: route.abort())
     page.goto("https://portfolio.test/")
     assert not page.locator(".hero button, a[href='/dataviz/']").count()
     assert page.locator("#particles-js").bounding_box()["height"] == 844
@@ -41,7 +44,20 @@ def check(browser, width):
         .every(card => card.offsetWidth <= 300)""")
 
     nav = page.locator(".portfolio-nav")
-    assert nav.is_hidden()
+    expect(nav).to_have_css("opacity", "0")
+    expect(nav).to_have_css("pointer-events", "none")
+    page.keyboard.press("Tab")
+    expect(nav.locator("a").first).to_be_focused()
+    expect(nav).to_have_css("opacity", "1")
+    assert page.locator("#particles-js").evaluate("el => el.getBoundingClientRect().bottom <= 0")
+    assert nav.bounding_box()["y"] == 0
+    page.evaluate("window.scrollBy(0, -1)")
+    expect(nav).to_have_css("opacity", "0")
+    page.keyboard.press("Tab")
+    expect(nav.locator("a").nth(1)).to_be_focused()
+    expect(nav).to_have_css("opacity", "1")
+    for repo in ("caregraph", "IsItAI"):
+        assert page.locator(f'a.github-link[href="https://github.com/La5u/{repo}"]').count() == 1
     assert page.locator(".extension-list a").count() == 3
     cards = page.locator(".tiles article")
     assert cards.count() == 8
@@ -62,7 +78,7 @@ def check(browser, width):
     for delta, state in [(-1, "hidden"), (0, "visible"), (50, "visible"), (-1, "hidden"), (0, "visible")]:
         page.evaluate("y => window.scrollTo(0, y)", boundary + delta)
         page.evaluate("() => new Promise(resolve => requestAnimationFrame(resolve))")
-        nav.wait_for(state=state)
+        expect(nav).to_have_css("opacity", "1" if state == "visible" else "0")
         if state == "visible":
             assert nav.bounding_box()["y"] == 0
 

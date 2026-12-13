@@ -545,12 +545,10 @@ body.recommendations-page {
     border-bottom: 1px solid #27272a;
 }
 
-.hero + .portfolio-nav:not(.revealed) {
-    visibility: hidden;
-}
-
-@media (scripting: none) {
-    .hero + .portfolio-nav:not(.revealed) { visibility: visible; }
+/* Keep the first navigation link reachable with Tab above the fold. */
+.portfolio-nav.concealed {
+    opacity: 0;
+    pointer-events: none;
 }
 
 .portfolio-nav a {

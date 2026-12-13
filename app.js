@@ -5,8 +5,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const animationContainer = document.getElementById('particles-js');
     const nav = document.querySelector('.portfolio-nav');
     function updateNav() {
-        nav.classList.toggle('revealed', animationContainer.getBoundingClientRect().bottom <= 0);
+        nav.classList.toggle('concealed', animationContainer.getBoundingClientRect().bottom > 0);
     }
+    nav.addEventListener('focusin', () => {
+        if (animationContainer.getBoundingClientRect().bottom > 0) {
+            nav.scrollIntoView({ block: 'start' });
+            updateNav();
+        }
+    });
     updateNav();
     window.addEventListener('scroll', updateNav, { passive: true });
     window.addEventListener('resize', updateNav);
