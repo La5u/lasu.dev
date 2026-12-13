@@ -1,4 +1,5 @@
 /blog/
+.hugo_build.lock
 
 # Local tooling and generated files
 .wrangler/
