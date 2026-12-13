@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Related Communities for Reddit | Find Similar Subreddits</title>
-  <meta name="description" content="Related Communities for Reddit is a browser extension that shows similar subreddits on every subreddit page, based on which communities share commenters." />
+  <title>Similar Subreddits for Reddit | Community Graph</title>
+  <meta name="description" content="Discover similar subreddits in the Reddit sidebar and explore how communities connect in an interactive graph." />
   <link rel="canonical" href="https://lasu.dev/related-communities/" />
-  <meta property="og:title" content="Related Communities for Reddit" />
-  <meta property="og:description" content="Shows similar subreddits on every subreddit page, based on which communities share commenters." />
+  <meta property="og:title" content="Similar Subreddits for Reddit" />
+  <meta property="og:description" content="Discover similar subreddits in the Reddit sidebar and explore how communities connect in an interactive graph." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lasu.dev/related-communities/" />
   <meta property="og:site_name" content="lasu.dev" />
   <meta property="og:image" content="https://lasu.dev/related-communities/assets/icon-128.png" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Related Communities for Reddit" />
-  <meta name="twitter:description" content="Shows similar subreddits on every subreddit page, based on which communities share commenters." />
+  <meta name="twitter:title" content="Similar Subreddits for Reddit" />
+  <meta name="twitter:description" content="Discover similar subreddits in the Reddit sidebar and explore how communities connect in an interactive graph." />
   <meta name="twitter:image" content="https://lasu.dev/related-communities/assets/icon-128.png" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32.png" />
@@ -25,13 +25,13 @@
     {
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Related Communities for Reddit",
+      "name": "Similar Subreddits for Reddit",
       "applicationCategory": "BrowserApplication",
       "operatingSystem": "Chrome, Firefox",
-      "softwareVersion": "0.1.0",
+      "softwareVersion": "0.2.0",
       "url": "https://lasu.dev/related-communities/",
       "image": "https://lasu.dev/related-communities/assets/icon-128.png",
-      "description": "Related Communities for Reddit shows similar subreddits on every subreddit page, based on which communities share commenters.",
+      "description": "Discover similar subreddits in the Reddit sidebar and explore how communities connect in an interactive graph.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -47,9 +47,9 @@
 </head>
 <body>
   <header class="banner">
-    <img src="./assets/icon-128.png" width="64" height="64" alt="Related Communities for Reddit icon" class="logo" />
-    <h1>Related Communities for Reddit</h1>
-    <p class="version">Find similar subreddits · v0.1.0</p>
+    <img src="./assets/icon-128.png" width="64" height="64" alt="Similar Subreddits for Reddit icon" class="logo" />
+    <h1>Similar Subreddits for Reddit</h1>
+    <p class="version">Discover communities in the Reddit sidebar · v0.2.0</p>
   </header>
 
   <main class="container">
@@ -77,37 +77,46 @@
     </div>
 
     <section class="hero-shot">
-      <img src="./assets/sidebar.webp" width="1280" height="800" alt="Related communities panel in the sidebar of r/fountainpens, listing r/Pen_Swap, r/stationery, r/notebooks and more" />
+      <a href="./assets/graph.webp" aria-label="View the r/fountainpens graph at full size">
+        <img src="./assets/graph.webp" width="1880" height="1150" alt="Graph connecting r/fountainpens to communities about stationery, notebooks and calligraphy" />
+      </a>
     </section>
 
     <section class="copy">
-      <p>Adds a list of related subreddits to the sidebar on subreddit pages. Useful for finding smaller communities on the same topic.</p>
+      <p>Browsing r/fountainpens? You might like r/stationery or r/notebooks. The extension suggests communities in the Reddit sidebar based on where the same people comment.</p>
 
       <h2>Features</h2>
       <ul>
-        <li><strong>Related subreddits</strong> — Two subreddits count as related when a lot of the same people comment in both. Shows 10 per subreddit, and 20 with <strong>show more</strong>.</li>
-        <li><strong>About 115,000 subreddits</strong> — The lists come from a month of public Reddit comments (September 2026).</li>
-        <li><strong>Position</strong> — Put the list at the top or bottom of the sidebar, or in a floating box in the bottom-right corner.</li>
-        <li><strong>On/off switch</strong> — Turn it off from the toolbar button, or hide the panel on the page.</li>
+        <li><strong>Similar subreddits</strong> — See 10 suggestions sorted by relevance or member count. Select <strong>show more</strong> for up to 20.</li>
+        <li><strong>Interactive graph</strong> — Click a community to see its neighbors, or select 3 hops to explore connections up to three steps away.</li>
+        <li><strong>Placement</strong> — Keep the list below community info, move it to the top of the sidebar or use a floating panel.</li>
+        <li><strong>Browsing preferences</strong> — Choose how new communities open, including their top posts of all time. Adult and unrated communities are hidden by default.</li>
       </ul>
     </section>
 
     <section class="shot-grid" aria-label="More screenshots">
-      <img src="./assets/floating.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Floating related communities box on r/climbing" />
-      <img src="./assets/settings.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Toolbar popup with the on/off switch and position options" />
+      <figure>
+        <img src="./assets/sidebar.webp" width="624" height="704" loading="lazy" alt="Ten suggestions for r/fountainpens with member counts and a graph link" />
+        <figcaption>Sidebar on r/fountainpens</figcaption>
+      </figure>
+      <figure>
+        <img src="./assets/settings.webp" width="552" height="590" loading="lazy" alt="Toolbar popup with placement, sorting and content filters" />
+        <figcaption>Extension settings</figcaption>
+      </figure>
     </section>
 
     <section class="copy">
       <h2>Privacy</h2>
-      <p>It doesn't use your Reddit account, and the lists are built into the extension, so it makes no network requests and doesn't send anything anywhere. It only runs on reddit.com and only reads the URL to know which subreddit is open. Your settings stay in your browser.</p>
+      <p>Recommendations and the graph run locally. The extension uses the subreddit in your URL to look up suggestions. Your settings stay in your browser. No tracking or Reddit account required.</p>
 
-      <h2>Credits</h2>
-      <p>The lists are derived from public Reddit comment data from <a href="https://github.com/ArthurHeitmann/arctic_shift">Arctic Shift</a>; only the names of related subreddits are included. Related Communities for Reddit is not endorsed by or affiliated with Reddit, Inc.</p>
+      <h2>Data and credits</h2>
+      <p>Version 0.2.0 covers more than 133,000 subreddits using public Reddit comments from August through October 2026 via <a href="https://github.com/ArthurHeitmann/arctic_shift">Arctic Shift</a>. The extension includes community statistics and recommendations without usernames or comment text.</p>
+      <p>Similar Subreddits for Reddit is independent of Reddit, Inc.</p>
     </section>
   </main>
 
   <footer>
-    <small>Related Communities for Reddit • <a href="../">Lasu Shin</a> <span data-current-year>2026</span> • <a href="/legal/">Legal</a></small>
+    <small>Similar Subreddits for Reddit • <a href="../">Lasu Shin</a> <span data-current-year>2026</span> • <a href="/legal/">Legal</a></small>
   </footer>
   <script defer src="../assets/site-chrome.js"></script>
 </body>

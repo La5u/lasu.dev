@@ -9,8 +9,35 @@
 
 .shot-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 16px;
+}
+
+.hero-shot a {
+  display: block;
+  cursor: zoom-in;
+}
+
+.shot-grid figure {
+  margin: 0;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  justify-items: center;
+}
+
+.shot-grid img {
+  max-width: 312px;
+}
+
+.shot-grid figure:last-child img {
+  max-width: 276px;
+}
+
+.shot-grid figcaption {
+  margin-top: 12px;
+  font-size: 14px;
+  color: #555;
 }
 
 .copy a {
