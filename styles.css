@@ -11,8 +11,8 @@ body {
     background-color: black;
 }
 
-.container > section {
-    max-width: calc(1200px + 10.5rem);
+.container > section, .catalogue.projects-page {
+    max-width: calc(1200px + 12rem);
 }
 
 .catalogue {
@@ -64,19 +64,22 @@ h2 {
     margin-bottom: 4rem;
 }
 
-.container .featured {
+.tiles {
     display: grid;
+    gap: 3rem 2rem;
+    margin-bottom: 6rem;
     grid-template-columns: repeat(4, minmax(0, 300px));
 }
 
 @media (max-width: 68rem) {
-    .container .featured {
+    .tiles {
         grid-template-columns: repeat(2, minmax(0, 300px));
     }
 }
 
 @media (max-width: 38rem) {
-    .container .featured {
+    .tiles {
+        row-gap: 2rem;
         grid-template-columns: minmax(0, 300px);
     }
 }
@@ -116,6 +119,7 @@ h2 {
 }
 
 /* Extend the primary action over the card while keeping secondary links usable. */
+.project-target::after,
 .project-card .project-links a:first-child::after {
     content: "";
     position: absolute;
@@ -131,11 +135,44 @@ h2 {
     color: white;
 }
 
-.project-card .text-title {
-    font-family: Arial, Helvetica, sans-serif;
-    font-weight: 800;
+.tile-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    margin-bottom: 0.4rem;
 }
 
+.tile-title :is(h2, h3) {
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.project-target {
+    color: inherit;
+    text-decoration: none;
+}
+
+.tile-title .github-link {
+    position: relative;
+    flex-shrink: 0;
+    opacity: 0.65;
+}
+
+.tile-title .github-link:is(:hover, :focus-visible) {
+    opacity: 1;
+}
+
+.tiles .project-card {
+    border-color: #242424;
+}
+
+.tiles p {
+    color: #b6b6bd;
+    font-size: 0.95rem;
+    margin: 0 0 0.25rem;
+}
 
 .project-links {
     margin-top: 1rem;
@@ -338,7 +375,7 @@ body.recommendations-page {
 .small-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
-    gap: 0.75rem 2rem;
+    gap: 1.5rem 2rem;
     max-width: calc(4 * 300px + 3 * 2rem + 2rem);
     margin: 0 auto 4rem;
 }
@@ -350,8 +387,7 @@ body.recommendations-page {
     align-items: center;
     gap: 0 1rem;
     padding: 0.5rem 0.75rem;
-    border: 1px solid darkslategray;
-    background: black;
+    border-bottom: 1px solid #27272a;
     min-width: 0;
 }
 
@@ -485,30 +521,15 @@ body.recommendations-page {
     transition: filter 0.25s ease, border-color 0.25s ease;
 }
 
-.project-card:hover,
+.project-card:has(a):hover,
 .project-card:focus-within {
     border-color: #0ff;
 }
 
-.project-card:hover img.project-banner,
+.project-card:has(a):hover img.project-banner,
 .project-card:focus-within img.project-banner {
     filter: none;
     border-bottom-color: #0ff;
-}
-
-.project-card h3 img.title-icon {
-    width: 1.5em;
-    height: 1.5em;
-    margin: 0 0.5rem 0 0;
-    vertical-align: middle;
-}
-
-.project-card h3 img.title-wordmark {
-    width: auto;
-    height: 0.9em;
-    margin: 0;
-    vertical-align: middle;
-    image-rendering: pixelated;
 }
 
 .portfolio-nav {

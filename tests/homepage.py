@@ -3,7 +3,7 @@
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -43,15 +43,18 @@ def check(browser, width):
     nav = page.locator(".portfolio-nav")
     assert nav.is_hidden()
     assert page.locator(".extension-list a").count() == 3
-    for section in ("data-science", "projects"):
-        cards = page.locator(f'section[aria-labelledby="{section}"] article')
-        assert cards.count() == 4
-        columns = cards.evaluate_all("els => new Set(els.map(e => e.offsetLeft)).size")
-        assert columns == (4 if width > 1088 else 2 if width > 608 else 1)
+    cards = page.locator(".tiles article")
+    assert cards.count() == 8
+    columns = cards.evaluate_all("els => new Set(els.map(e => e.offsetLeft)).size")
+    assert columns == (4 if width > 1088 else 2 if width > 608 else 1)
+    assert page.locator(".tiles .project-target").count() == 8
+    assert not page.locator(".tiles .project-links").count()
     source = page.locator(".hidden-source-link")
     assert source.evaluate("el => getComputedStyle(el).color") == "rgb(0, 0, 0)"
-    source.focus()
-    assert source.evaluate("el => getComputedStyle(el).color") == "rgb(255, 255, 255)"
+    page.locator(".research-list a").last.focus()
+    page.keyboard.press("Tab")
+    assert source.evaluate("el => el === document.activeElement")
+    expect(source).to_have_css("color", "rgb(255, 255, 255)")
     source.blur()
     page.evaluate("window.scrollTo(0, 0)")
     assert page.locator(".small-item").count() == 0
@@ -63,7 +66,7 @@ def check(browser, width):
         if state == "visible":
             assert nav.bounding_box()["y"] == 0
 
-    for card in page.locator(".featured article").all():
+    for card in page.locator(".tiles article").all():
         card.evaluate("el => el.scrollIntoView({block: 'center'})")
         assert card.evaluate("""card => {
             const rect = card.getBoundingClientRect();
@@ -71,7 +74,7 @@ def check(browser, width):
             return link === card.querySelector("a");
         }"""), width
 
-    for link in page.locator(".project-links a").all():
+    for link in page.locator(".tiles a").all():
         link.evaluate("el => el.scrollIntoView({block: 'center'})")
         assert link.evaluate("""link => {
             const r = link.getBoundingClientRect();
@@ -86,6 +89,10 @@ def check(browser, width):
         page.locator(f'.portfolio-nav a[href="/{route}/"]').click()
         page.wait_for_url(f"https://portfolio.test/{route}/")
         assert page.locator("article").count() == count
+        if route == "projects":
+            assert page.locator(".tiles").count() == 1
+            assert page.locator(".tiles article").count() == 10
+            assert page.locator("#experiments").count() == 1
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, width)
         page.evaluate("""() => Promise.all(Array.from(document.images, img => {
             img.loading = 'eager';
