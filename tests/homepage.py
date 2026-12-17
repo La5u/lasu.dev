@@ -52,6 +52,8 @@ def check(browser, width):
     assert page.evaluate("""() => [...document.querySelectorAll('.project-card')]
         .every(card => card.offsetWidth <= 300)""")
 
+    # Cards must start hidden before the observer triggers their first fade.
+    expect(page.locator(".project-card").first).to_have_css("opacity", "1" if reduced else "0")
     nav = page.locator(".portfolio-nav")
     expect(nav).to_have_css("opacity", "0")
     expect(nav).to_have_css("pointer-events", "none")
@@ -105,6 +107,7 @@ def check(browser, width):
         page.wait_for_function("new Set(window.reveals).size === 8")
         card = cards.first
         banner = card.locator(".project-banner")
+        expect(card).to_have_css("opacity", "1")
         expect(banner).to_have_css("filter", "brightness(0.85)")
         card.hover()
         expect(card).to_have_css("translate", "0px -5px")

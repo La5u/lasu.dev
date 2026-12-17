@@ -1,5 +1,4 @@
-(() => {
-    const host = document.getElementById('particles-js');
+window.startSky = function (host, scene) {
     const canvas = document.createElement('canvas');
     canvas.className = 'bounce-canvas';
     host.replaceChildren(canvas);
@@ -8,7 +7,7 @@
     const { random, sin, cos, PI } = Math;
     const tau = PI * 2;
     const sample = n => Array.from({length: n}, random);
-    let w, h, scene, frame, last, visible = true, time = 0;
+    let w, h, frame, last, visible = true, time = 0;
     let sky;
     const points = Array.from({length: 2400}, () => sample(6));
 
@@ -39,7 +38,7 @@
         c.scale(sky.width/w, sky.height/h);
         c.fillStyle = '#010207';
         c.fillRect(0, 0, w, h);
-        if (!scene) {
+        if (scene === 'snow') {
             glow(c, w*.35, 0, Math.max(w,h)*.85, '#234161', .55);
             return;
         }
@@ -114,7 +113,7 @@
         if (last) time += Math.max(0, Math.min(.05,(now-last)/1000));
         last = now;
         ctx.drawImage(sky,0,0,w,h);
-        if (scene===0) snow(time);
+        if (scene === 'snow') snow(time);
         else stars(time);
         if (visible && !document.hidden && !motion.matches) frame=requestAnimationFrame(draw);
     }
@@ -136,13 +135,6 @@
         restart();
     }
 
-    function select(index) {
-        scene=index;
-        time=0;
-        resize();
-    }
-
-    select(0);
     new ResizeObserver(resize).observe(host);
     new IntersectionObserver(([entry])=>{
         visible=entry.isIntersecting;
@@ -150,6 +142,11 @@
     }).observe(host);
     document.addEventListener('visibilitychange',restart);
     motion.addEventListener('change',restart);
+};
+
+window.enableSecretEffects = function () {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const { random } = Math;
 
     function scribble(c, t) {
         const pink = '#ff348e', blue = '#43eaff', white = '#ffe3f8';
@@ -274,7 +271,6 @@
         if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.isComposing ||
             event.target.isContentEditable || event.target.matches('input,textarea,select') || motion.matches) return;
         typed=event.key.length===1 ? (typed+event.key.toLowerCase()).slice(-6) : '';
-        if (/^[12]$/.test(event.key)) select(Number(event.key)-1);
         for (const word of remaining) {
             if (!typed.endsWith(word)) continue;
             remaining.delete(word);
@@ -282,4 +278,4 @@
             typed='';
         }
     });
-})();
+};

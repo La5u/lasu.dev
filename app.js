@@ -50,11 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
         typeTitles();
     }
 
-    if (new URLSearchParams(location.search).has('preview')) {
-        const script = document.createElement('script');
-        script.src = 'preview.js';
-        document.head.append(script);
-    } else if (animate && Math.random() < 0.5 && window.startBounceAnimation) {
+    if (animate) window.enableSecretEffects();
+    const roll = Math.random();
+    if (animate && roll < 0.2) {
+        window.startSky(animationContainer, roll < 0.1 ? 'snow' : 'starfield');
+    } else if (animate && roll < 0.6 && window.startBounceAnimation) {
         window.startBounceAnimation(animationContainer);
     } else if (animate && window.particlesConfig) {
         const script = document.createElement('script');
@@ -191,11 +191,16 @@ document.addEventListener('DOMContentLoaded', () => {
         const reveal = new IntersectionObserver(entries => {
             for (const entry of entries) {
                 if (!entry.isIntersecting) continue;
-                entry.target.classList.add('revealed');
+                entry.target.classList.replace('reveal-pending', 'revealed');
                 reveal.unobserve(entry.target);
             }
         });
-        document.querySelectorAll('.project-card').forEach(card => reveal.observe(card));
+        document.querySelectorAll('.project-card').forEach(card => {
+            // The observer runs after paint. Hide offscreen cards before they enter.
+            if (card.getBoundingClientRect().top < innerHeight) return;
+            card.classList.add('reveal-pending');
+            reveal.observe(card);
+        });
     }
 
     document.querySelectorAll('[data-current-year]').forEach(element => {
