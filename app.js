@@ -50,7 +50,11 @@ document.addEventListener('DOMContentLoaded', () => {
         typeTitles();
     }
 
-    if (animate && Math.random() < 0.5 && window.startBounceAnimation) {
+    if (new URLSearchParams(location.search).has('preview')) {
+        const script = document.createElement('script');
+        script.src = 'preview.js';
+        document.head.append(script);
+    } else if (animate && Math.random() < 0.5 && window.startBounceAnimation) {
         window.startBounceAnimation(animationContainer);
     } else if (animate && window.particlesConfig) {
         const script = document.createElement('script');
