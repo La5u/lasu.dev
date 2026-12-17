@@ -151,17 +151,27 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         function animateName() {
+            const sweep = Math.random() < 0.5;
+            const delay = sweep ? 150 : 1600;
             let tick = 0;
-            function changeLetter() {
+            function changeFont() {
+                if (!sweep) {
+                    const index = pickFont(letters[0].dataset.font);
+                    letters.forEach(span => setFont(span, index));
+                    return;
+                }
                 const span = letters[tick++ % letters.length];
                 setFont(span, pickFont(span.dataset.font));
             }
 
-            let timer = setInterval(changeLetter, 150);
+            if (sweep) letters.forEach(span => setFont(span, pickFont()));
+            else changeFont();
+
+            let timer = setInterval(changeFont, delay);
             if ('IntersectionObserver' in window) {
                 new IntersectionObserver(([entry]) => {
                     clearInterval(timer);
-                    if (entry.isIntersecting) timer = setInterval(changeLetter, 150);
+                    if (entry.isIntersecting) timer = setInterval(changeFont, delay);
                 }).observe(nameElement);
             }
         }
@@ -171,6 +181,17 @@ document.addEventListener('DOMContentLoaded', () => {
             ? Promise.all(fonts.map(font => document.fonts.load(`bold 100px ${font}`, 'LasuShin')))
             : Promise.resolve();
         fontsLoaded.catch(() => {}).then(animateName);
+    }
+
+    if (animate && 'IntersectionObserver' in window) {
+        const reveal = new IntersectionObserver(entries => {
+            for (const entry of entries) {
+                if (!entry.isIntersecting) continue;
+                entry.target.classList.add('revealed');
+                reveal.unobserve(entry.target);
+            }
+        });
+        document.querySelectorAll('.project-card').forEach(card => reveal.observe(card));
     }
 
     document.querySelectorAll('[data-current-year]').forEach(element => {

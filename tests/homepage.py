@@ -33,6 +33,12 @@ def check(browser, width):
     # A returning visitor may have cached the previous layout for four hours.
     page.route("https://portfolio.test/styles.css", lambda route: route.abort())
     page.route("https://portfolio.test/app.js", lambda route: route.abort())
+    page.add_init_script("""
+        window.reveals = [];
+        document.addEventListener('animationstart', event => {
+            if (event.animationName === 'reveal-card') window.reveals.push(event.target);
+        });
+    """)
     page.goto("https://portfolio.test/")
     expect(page.locator("html")).to_have_css("scrollbar-width", "none")
     assert not page.locator(".hero button, a[href='/dataviz/']").count()
@@ -92,6 +98,20 @@ def check(browser, width):
             const link = document.elementFromPoint(rect.x + 30, rect.y + 30).closest("a");
             return link === card.querySelector("a");
         }"""), width
+
+    if reduced:
+        assert page.evaluate("window.reveals.length") == 0
+    elif width == 1280:
+        page.wait_for_function("new Set(window.reveals).size === 8")
+        card = cards.first
+        banner = card.locator(".project-banner")
+        expect(banner).to_have_css("filter", "brightness(0.85)")
+        card.hover()
+        expect(card).to_have_css("translate", "0px -5px")
+        expect(banner).to_have_css("filter", "none")
+        page.mouse.move(0, 0)
+        expect(banner).to_have_css("filter", "brightness(0.85)")
+        assert page.evaluate("window.reveals.length") == 8
 
     for link in page.locator(".tiles a").all():
         link.evaluate("el => el.scrollIntoView({block: 'center'})")

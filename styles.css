@@ -117,6 +117,31 @@ h2 {
     transition: border-color 0.25s ease;
 }
 
+@keyframes reveal-card {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+.home .project-card img.project-banner {
+    filter: brightness(0.85);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .home .project-card {
+        transition: border-color 0.25s ease, translate 0.4s ease;
+    }
+
+    .home .project-card.revealed {
+        animation: reveal-card 0.5s ease;
+    }
+
+    .home .project-card:hover {
+        translate: 0 -5px;
+    }
+}
+
 .project-card p {
     color: #c9cdd0;
     margin-bottom: 1rem;
