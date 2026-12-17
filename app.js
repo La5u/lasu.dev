@@ -21,8 +21,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (animate) {
         const titles = [
-            ['lasu', 35], ['data', 25], ['hi!', 20], ['stats', 12],
-            ['beep', 6], [':3', 1], ['<3', 1]
+            ['lasu', 40], ['data', 30], ['hi!', 22],
+            ['absolutesolver', 2], ['jinx', 2], ['pow', 2],
+            [':3', 1], ['<3', 1]
         ];
 
         function nextTitle(current) {
