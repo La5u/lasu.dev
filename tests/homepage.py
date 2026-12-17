@@ -34,6 +34,7 @@ def check(browser, width):
     page.route("https://portfolio.test/styles.css", lambda route: route.abort())
     page.route("https://portfolio.test/app.js", lambda route: route.abort())
     page.goto("https://portfolio.test/")
+    expect(page.locator("html")).to_have_css("scrollbar-width", "none")
     assert not page.locator(".hero button, a[href='/dataviz/']").count()
     assert page.locator("#particles-js").bounding_box()["height"] == 844
     if reduced:
@@ -103,6 +104,19 @@ def check(browser, width):
     assert page.evaluate("""() => [document.documentElement, ...document.querySelectorAll(
         ".intro, article, .project-grid"
     )].every(e => e.scrollWidth <= e.clientWidth + 1)"""), width
+    if width == 1280:
+        page.evaluate("window.scrollTo(0, 0)")
+        first_letter = page.locator("#name span").first
+        # The old animation discarded all the letter spans after two passes.
+        for _ in range(3):
+            previous = first_letter.get_attribute("data-font")
+            page.wait_for_function(
+                """previous => {
+                    const font = document.querySelector('#name span')?.dataset.font;
+                    return font && font !== previous;
+                }""", arg=previous
+            )
+
     for route, count in [("projects", 19), ("extensions", 5), ("math", 3)]:
         page.locator(f'.portfolio-nav a[href="/{route}/"]').click()
         page.wait_for_url(f"https://portfolio.test/{route}/")

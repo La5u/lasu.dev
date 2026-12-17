@@ -150,23 +150,20 @@ document.addEventListener('DOMContentLoaded', () => {
             span.style.transform = `translateY(${shift}em)`;
         }
 
-        let timer;
-        function finishName() {
-            clearInterval(timer);
-            nameElement.textContent = text;
-            nameElement.removeAttribute('aria-label');
-        }
-
         function animateName() {
             let tick = 0;
-            timer = setInterval(() => {
-                if (tick === letters.length * 2) {
-                    finishName();
-                    return;
-                }
+            function changeLetter() {
                 const span = letters[tick++ % letters.length];
                 setFont(span, pickFont(span.dataset.font));
-            }, 150);
+            }
+
+            let timer = setInterval(changeLetter, 150);
+            if ('IntersectionObserver' in window) {
+                new IntersectionObserver(([entry]) => {
+                    clearInterval(timer);
+                    if (entry.isIntersecting) timer = setInterval(changeLetter, 150);
+                }).observe(nameElement);
+            }
         }
 
         // Glyphs can only be measured once their fonts have loaded.

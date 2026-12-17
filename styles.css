@@ -4,6 +4,14 @@
     box-sizing: border-box;
 }
 
+html.home {
+    scrollbar-width: none;
+}
+
+html.home::-webkit-scrollbar {
+    display: none;
+}
+
 body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     line-height: 1.6;
