@@ -37,9 +37,11 @@ def check(browser, width):
     assert not page.locator(".hero button, a[href='/dataviz/']").count()
     assert page.locator("#particles-js").bounding_box()["height"] == 844
     if reduced:
+        expect(page).to_have_title("Lasu Shin | Data Scientist")
         assert not page.locator("canvas").count()
     else:
         page.locator("#particles-js canvas").wait_for(state="visible")
+        expect(page).to_have_title("lasu")
     assert page.evaluate("""() => [...document.querySelectorAll('.project-card')]
         .every(card => card.offsetWidth <= 300)""")
 

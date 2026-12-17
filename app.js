@@ -19,6 +19,36 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const animate = !prefersReducedMotion && !saveData;
 
+    if (animate) {
+        const titles = [
+            ['lasu', 35], ['data', 25], ['hi!', 20], ['stats', 12],
+            ['beep', 6], [':3', 1], ['<3', 1]
+        ];
+
+        function nextTitle(current) {
+            const choices = titles.filter(([word]) => word !== current);
+            let roll = Math.random() * choices.reduce((sum, [, weight]) => sum + weight, 0);
+            return choices.find(([, weight]) => (roll -= weight) < 0)[0];
+        }
+
+        const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+        async function typeTitles() {
+            for (let word = 'lasu'; ; word = nextTitle(word)) {
+                for (let i = 1; i < word.length; i++) {
+                    document.title = word.slice(0, i) + '_';
+                    await wait(140);
+                }
+                document.title = word;
+                await wait(2400);
+                for (let i = word.length - 1; i >= 0; i--) {
+                    document.title = word.slice(0, i) + '_';
+                    await wait(85);
+                }
+            }
+        }
+        typeTitles();
+    }
+
     if (animate && Math.random() < 0.5 && window.startBounceAnimation) {
         window.startBounceAnimation(animationContainer);
     } else if (animate && window.particlesConfig) {
