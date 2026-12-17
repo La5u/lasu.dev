@@ -8,24 +8,6 @@
     const { random, sin, cos, PI } = Math;
     const tau = PI * 2;
     const sample = n => Array.from({length: n}, random);
-    const scenes = ['Snow', 'Starfield'];
-    const bar = document.createElement('div');
-    bar.className = 'scene-picker';
-    bar.setAttribute('role', 'group');
-    bar.setAttribute('aria-label', 'Preview background');
-    const style = document.createElement('style');
-    style.textContent = `
-        .scene-picker {position:absolute;bottom:6%;left:50%;transform:translateX(-50%);
-            display:flex;gap:2px;border:1px solid #ffffff30;border-radius:26px;
-            padding:4px;background:#070a10bd;backdrop-filter:blur(14px);white-space:nowrap}
-        .scene-picker button {cursor:pointer;font:500 clamp(10px,2.7vw,13px) system-ui;
-            padding:9px clamp(6px,2vw,16px);border:0;border-radius:22px;background:none;color:#b9c3cf}
-        .scene-picker button:hover {color:white}
-        .scene-picker [aria-pressed=true],.scene-picker [aria-pressed=true]:hover {background:#e8faff;color:#08121b}
-        .scene-picker button:focus-visible {outline:2px solid cyan}
-    `;
-    document.head.append(style);
-    host.after(bar);
     let w, h, scene, frame, last, visible = true, time = 0;
     let sky;
     const points = Array.from({length: 2400}, () => sample(6));
@@ -157,16 +139,9 @@
     function select(index) {
         scene=index;
         time=0;
-        [...bar.children].forEach((button,i)=>button.setAttribute('aria-pressed',i===scene));
         resize();
     }
 
-    scenes.forEach((name,i)=>{
-        const button=document.createElement('button');
-        button.textContent=name;
-        button.onclick=()=>select(i);
-        bar.append(button);
-    });
     select(0);
     new ResizeObserver(resize).observe(host);
     new IntersectionObserver(([entry])=>{
@@ -176,72 +151,121 @@
     document.addEventListener('visibilitychange',restart);
     motion.addEventListener('change',restart);
 
-    function scribble(c) {
-        const scale=Math.min(innerWidth/1050,innerHeight/700);
-        c.translate(innerWidth/2,innerHeight/2);
-        c.scale(scale,scale);
-        c.lineJoin='round';
-        function scratch(path, color, width=4) {
-            c.strokeStyle=color;
-            c.shadowColor=color;
-            c.shadowBlur=6;
-            for (let i=0;i<4;i++) {
-                c.beginPath();
-                c.lineWidth=i ? random()*2 : width;
-                const shake=i ? 17 : 3;
-                for (const [x,y] of path) c.lineTo(x+(random()-.5)*shake,y+(random()-.5)*shake);
-                c.stroke();
-            }
-        }
-        const pink='#ff2594', blue='#42edff';
-        for(const side of [-1,1]) {
+    function scribble(c, t) {
+        const pink = '#ff348e', blue = '#43eaff', white = '#ffe3f8';
+        c.fillStyle = '#10021783';
+        c.fillRect(0,0,innerWidth,innerHeight);
+        c.lineJoin = 'round';
+        c.lineCap = 'round';
+        const scale = Math.min(innerWidth/940, innerHeight/640);
+        function sketch(x, y, angle, size, delay, draw) {
+            if (t < delay) return;
             c.save();
-            c.scale(side,1);
-            scratch([[42,-36],[85,-128],[175,-166],[315,-164],[242,-65],[163,-32],[79,-49],[43,-92]],pink);
-            scratch([[112,-156],[212,-26],[195,-64],[122,-184]],blue);
-            scratch([[95,-17],[202,-180],[121,-83],[77,-36]],blue);
-            scratch([[0,-115],[85,-185],[363,-229],[242,-201],[424,-270]],pink);
-            scratch([[248,95],[404,16],[296,100],[505,45],[394,105]],blue);
-            scratch([[306,-118],[443,-165],[350,-117]],pink);
-            scratch([[296,-81],[457,-83],[322,-62]],pink);
+            c.translate(x*innerWidth, y*innerHeight);
+            c.rotate(angle + (random()-.5)*.07);
+            const zoom = scale*size*(.84+.3*(t-delay));
+            c.scale(zoom,zoom);
+            function ink(path, color=pink, width=4) {
+                const line = new Path2D(path);
+                c.setLineDash([Math.min(1,(t-delay+.05)*6)*1200, 2000]);
+                for (let i=0; i<3; i++) {
+                    c.save();
+                    c.translate((random()-.5)*9,(random()-.5)*9);
+                    c.rotate((random()-.5)*.06);
+                    c.strokeStyle = color;
+                    c.lineWidth = i ? width*.36 : width;
+                    c.stroke(line);
+                    c.restore();
+                }
+            }
+            draw(ink);
             c.restore();
         }
-        const teeth=[];
-        for (let i=-10;i<=10;i++) teeth.push([i*27,148-i*i*.96+(i%2 ? 67:0)]);
-        scratch(teeth,pink);
-        scratch([[-307,20],[-217,122],[-113,175],[29,203],[163,159],[304,19]],pink);
-        scratch([[-217,211],[-16,272],[216,188],[68,267]],blue,2);
+        function eye(ink) {
+            ink('M-144 19 Q-36 -102 126 -15 Q16 86 -110 15 L-75 34 M-125 2 Q-39 -126 160 -10');
+            ink('M-41 -45 C-89 66 64 66 39 -44 C29 -76 -44 -55 -32 0 Q-17 46 18 2 Q42 -41 -6 -37 Q-35 -13 -3 2 L7 -29',blue,6);
+            ink('M-113 -22 L-151 -53 M-77 -49 L-105 -100 M-14 -65 L-27 -118 M57 -55 L90 -109 M95 -39 L151 -81',white,2);
+            ink('M-75 33 L-99 83 M36 32 L55 105 L51 46 M86 9 L107 53',pink,3);
+        }
+        sketch(.14,.29,.26,1.35,0,eye);
+        sketch(.82,.22,-.32,.93,.06,eye);
+        sketch(.91,.42,-.45,.54,.15,eye);
+        sketch(.23,.82,-.24,1.03,.12,ink=>{
+            ink('M-213 -113 Q-140 -65 -124 -18 L-105 -92 L-61 16 L-39 -67 L-9 24 L28 -53 L65 5 L106 -80 L94 -13 L187 -132',blue,6);
+            ink('M-206 -94 Q-31 216 202 -153 M-166 3 Q-59 115 96 17',pink);
+            ink('M-167 -94 L-91 -191 M-170 -169 L-96 -114 M29 -100 L155 -208 M51 -203 L122 -104',white);
+        });
+        sketch(.84,.81,.19,1.26,.2,ink=>{
+            ink('M-63 153 L-120 -11 Q-144 -159 -1 -131 L52 -164 L42 -137 Q151 -142 111 -18 L159 -55 L69 114 L62 39 L37 121 L10 54 L-11 149 L-24 75 Z',blue);
+            ink('M-114 -22 L-17 -98 M-108 -87 L-24 -7 M36 -68 Q116 -118 72 -14 Q21 6 36 -70',pink,8);
+            ink('M44 -42 L73 -72 L53 -28 M-35 33 L-6 15 L44 22',white);
+        });
+        sketch(.51,.52,-.1,1.2,.27,ink=>{
+            ink('M-326 58 L197 -29 L-255 4 L238 -51 L-155 44 L307 -23',pink,5);
+            ink('M-242 -95 L200 102 M-148 124 L189 -119',blue,3);
+        });
+    }
+
+
+    function startGlitch() {
+        const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+        svg.style.cssText = 'position:absolute;width:0;height:0';
+        svg.innerHTML = `<filter id="tear" color-interpolation-filters="sRGB">
+            <feTurbulence baseFrequency="0 .035" seed="41" result="noise"/>
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="80"
+                xChannelSelector="R" yChannelSelector="G" result="torn"/>
+            <feColorMatrix in="torn" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/>
+            <feOffset dx="6" result="red"/>
+            <feColorMatrix in="torn" values="0 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+            <feBlend in2="red" mode="screen"/>
+        </filter>`;
+        document.body.append(svg);
+        const effect = document.body.animate([{filter:'url(#tear)'}, {filter:'url(#tear)'}], 500);
+        const noise = svg.querySelector('feTurbulence');
+        const displacement = svg.querySelector('feDisplacementMap');
+        const offset = svg.querySelector('feOffset');
+        effect.finished.then(() => svg.remove());
+        return (c, t) => {
+            const strength = (1-t) * (.5 + random());
+            noise.setAttribute('seed', Math.floor(t*100));
+            displacement.setAttribute('scale', 135*strength);
+            offset.setAttribute('dx', Math.round((random()-.5)*35*strength));
+            for (let i=0; i<40; i++) {
+                c.fillStyle = i%2 ? '#f3007544' : '#00eaff66';
+                c.fillRect(random()*innerWidth, random()*innerHeight, random()*innerWidth*.7, 1+random()**6*16);
+            }
+            c.fillStyle = '#9bfcff1c';
+            for (let y=0; y<innerHeight; y+=4) c.fillRect(0,y,innerWidth,1);
+        };
     }
 
     function flash(word) {
-        const layer=document.createElement('canvas');
-        layer.width=innerWidth;
-        layer.height=innerHeight;
-        layer.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:9999';
-        const c=layer.getContext('2d');
+        const layer = document.createElement('canvas');
+        layer.width = innerWidth;
+        layer.height = innerHeight;
+        layer.style.cssText = 'position:fixed;inset:0;pointer-events:none;z-index:9999';
+        layer.setAttribute('aria-hidden', 'true');
+        const c = layer.getContext('2d');
         document.body.append(layer);
-        if (word==='jinx') {
-            c.fillStyle='#10031bbc';
-            c.fillRect(0,0,innerWidth,innerHeight);
-            scribble(c);
-        } else {
-            // Displace horizontal strips of the rendered page, including its text.
-            const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
-            svg.style.cssText='position:absolute;width:0;height:0';
-            svg.innerHTML=`<filter id="tear" color-interpolation-filters="sRGB">
-                <feTurbulence baseFrequency="0 .045" numOctaves="1" seed="41" result="noise"/>
-                <feDisplacementMap in="SourceGraphic" in2="noise" scale="115" xChannelSelector="R" yChannelSelector="G"/>
-            </filter>`;
-            document.body.append(svg);
-            document.body.animate([{filter:'url(#tear) hue-rotate(95deg)'},{filter:'url(#tear) hue-rotate(95deg)'}],
-                {duration:125}).finished.finally(()=>svg.remove());
-            for(let i=0;i<85;i++) {
-                c.fillStyle=i%2 ? '#f3007544':'#00eaff66';
-                c.fillRect(random()*innerWidth,random()*innerHeight,random()*innerWidth*.7,1+random()**6*18);
+        const paint = word === 'jinx' ? scribble : startGlitch();
+        const start = performance.now();
+        let previous = -1;
+        function tick() {
+            const t = (performance.now()-start)/500;
+            if (t >= 1) return layer.remove();
+            // Hold each drawing for a few frames like hand-drawn animation.
+            const step = Math.floor(t*10);
+            if (step !== previous) {
+                previous = step;
+                c.clearRect(0,0,layer.width,layer.height);
+                c.save();
+                paint(c,t);
+                c.restore();
             }
+            requestAnimationFrame(tick);
         }
-        layer.animate([{opacity:1},{opacity:.95,offset:.7},{opacity:0}],word==='jinx'?210:135)
-            .finished.finally(()=>layer.remove());
+        layer.animate([{opacity:1,offset:0},{opacity:1,offset:.7},{opacity:0}], 500);
+        tick();
     }
 
     const remaining=new Set(['glitch','jinx']);
