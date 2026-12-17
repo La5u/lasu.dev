@@ -37,13 +37,13 @@ document.addEventListener('DOMContentLoaded', () => {
             for (let word = 'lasu'; ; word = nextTitle(word)) {
                 for (let i = 1; i < word.length; i++) {
                     document.title = word.slice(0, i) + '_';
-                    await wait(140);
+                    await wait(700);
                 }
                 document.title = word;
                 await wait(2400);
                 for (let i = word.length - 1; i >= 0; i--) {
                     document.title = word.slice(0, i) + '_';
-                    await wait(85);
+                    await wait(425);
                 }
             }
         }
