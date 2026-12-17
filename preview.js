@@ -8,7 +8,7 @@
     const { random, sin, cos, PI } = Math;
     const tau = PI * 2;
     const sample = n => Array.from({length: n}, random);
-    const scenes = ['Snow', 'Starfield', 'Meteor shower', 'Solar eclipse'];
+    const scenes = ['Snow', 'Starfield'];
     const bar = document.createElement('div');
     bar.className = 'scene-picker';
     bar.setAttribute('role', 'group');
@@ -27,8 +27,8 @@
     document.head.append(style);
     host.after(bar);
     let w, h, scene, frame, last, visible = true, time = 0;
-    let sky, corona;
-    const points = Array.from({length: 1700}, () => sample(6));
+    let sky;
+    const points = Array.from({length: 2400}, () => sample(6));
 
     function glow(c, x, y, radius, color, strength) {
         const g = c.createRadialGradient(x, y, 0, x, y, radius);
@@ -61,114 +61,71 @@
             glow(c, w*.35, 0, Math.max(w,h)*.85, '#234161', .55);
             return;
         }
-        if (scene !== 3) {
-            // A diffuse band of dust behind the brighter moving stars.
-            c.globalCompositeOperation = 'lighter';
-            for (let i=0; i<18000; i++) {
-                const x = random()*w;
-                const y = h*(.93 - x/w*.88 + (random()+random()+random()-1.5)*.33);
-                const color = x < w*.45 ? '#7764cf' : '#489cca';
-                if (i<350) glow(c, x, y, h*(.02+random()*.2), color, .009);
-                else dot(c, x, y, random()*.7, '#c2daff', random()*.42);
-            }
+        // A diffuse band of dust behind the brighter moving stars.
+        c.globalCompositeOperation = 'lighter';
+        for (let i=0; i<18000; i++) {
+            const x = random()*w;
+            const y = h*(.93 - x/w*.88 + (random()+random()+random()-1.5)*.33);
+            const color = x < w*.45 ? '#7764cf' : '#489cca';
+            if (i<350) glow(c, x, y, h*(.02+random()*.2), color, .009);
+            else dot(c, x, y, random()*.7, '#c2daff', random()*.42);
         }
         for (const [x,y,z] of points) dot(c,x*w,y*h,z*.7,'#cee5ff',z*.5);
     }
 
+    // Build the six arms once. Distant crystals are too small to resolve.
+    const crystal = new Path2D();
+    for (let i = 0; i < 6; i++) {
+        const angle = i * tau / 6;
+        const x = cos(angle), y = sin(angle);
+        crystal.moveTo(0, 0);
+        crystal.lineTo(x, y);
+        for (const side of [-1, 1]) {
+            crystal.moveTo(.48*x, .48*y);
+            crystal.lineTo(.72*x - side*.26*y, .72*y + side*.26*x);
+        }
+    }
+
     function snow(t) {
-        for (const [a,b,z,d,e] of points.slice(0, Math.min(800, 140+w*h/2300))) {
-            const depth = z**3;
-            const y = (b*(h+40) + t*(15+depth*85))%(h+40)-20;
+        const count = Math.min(points.length, 260 + w*h/850);
+        ctx.strokeStyle = '#e6f5ff';
+        ctx.lineCap = 'round';
+        for (let i = 0; i < count; i++) {
+            const [a,b,z,d,e,spin] = points[i];
+            const depth = z*z;
+            const y = (b*(h+20) + t*(15+depth*67))%(h+20)-10;
             const x = (a*(w+160)+80+t*(4+depth*16))%(w+160)-80
                 + (5+depth*30)*sin(t*.72+d*tau) + depth*30*sin(t*.4);
-            const r = .55+depth*2.7;
-            if (z>.96) glow(ctx,x,y,r*3.5,'#e4faff',.55);
-            else dot(ctx,x,y,r,'#eefaff',(.28+e*.6)*(.9+.1*sin(t*2+a*tau)));
-        }
-    }
-
-    function stars(t) {
-        for (const [a,b,z,d,e] of points.slice(0, scene===1 ? 920 : 340)) {
-            const depth = scene===1 ? 1-(z+t*.048)%1 : 1;
-            const x = w*(.5+(a-.5)/depth);
-            const y = h*(.5+(b-.5)/depth);
-            if (x<0 || y<0 || x>w || y>h) continue;
-            const light = (.7+.3*sin(t*(.6+e)+a*500)) * (scene===1 ? Math.min(1,(1-depth)*7) : 1);
-            const size = (.3+d**5*1.25)/Math.max(.4,depth);
-            const color = e>.85 ? '#ffddb1' : '#cbeaff';
-            if (size>1.3) glow(ctx,x,y,size*6,color,light*.55);
-            dot(ctx,x,y,size,color,light);
-        }
-    }
-
-    function meteor(t) {
-        for (let i=0; i<9; i++) {
-            const phase = (t+.3+i*.69)/(3.6+i*.35);
-            const progress = phase%1 * 4;
-            if (progress>=1) continue;
-            const [a,b,z] = i===0 && phase<1 ? [.85,.38,.9] : points[(Math.floor(phase)*13+i)%points.length];
+            const light = (.35+e*.55)*(.9+.1*sin(t*2+a*tau));
+            if (z < .74) {
+                dot(ctx, x, y, .38+depth*1.1, '#eefaff', light);
+                continue;
+            }
+            const radius = 1.45 + (z-.74)*5;
             ctx.save();
-            ctx.translate(w*(.12+a*.96)-progress*h*.46,h*(b*.68-.15+progress*.38));
-            ctx.rotate(-.69);
-            ctx.globalAlpha = sin(progress*PI);
-            const len = h*(.11+z*.29);
-            const trail = ctx.createLinearGradient(0,0,len,0);
-            trail.addColorStop(0,'#fff');
-            trail.addColorStop(.16,'#a0eaff');
-            trail.addColorStop(1,'#3664ff00');
-            ctx.fillStyle=trail;
-            ctx.beginPath();
-            ctx.moveTo(0,-1.6); ctx.lineTo(len,0); ctx.lineTo(0,1.6);
-            ctx.fill();
-            glow(ctx,0,0,19,'#83deff',sin(progress*PI)*.8);
-            dot(ctx,0,0,2,'white',sin(progress*PI));
+            ctx.translate(x, y);
+            ctx.rotate(d*tau + t*(spin-.5)*1.6);
+            ctx.scale(radius, radius);
+            ctx.lineWidth = .65/radius;
+            ctx.globalAlpha = light;
+            ctx.stroke(crystal);
             ctx.restore();
         }
     }
 
-    function makeCorona() {
-        corona = document.createElement('canvas');
-        corona.width = corona.height = 1600;
-        const c = corona.getContext('2d');
-        c.translate(800,800);
-        c.globalCompositeOperation='lighter';
-        glow(c,0,0,790,'#e6470b',.36);
-        glow(c,0,0,530,'#ff9944',.55);
-        for (let i=0; i<22000; i++) {
-            const a = random()*tau;
-            const length = 20 + random()**3*(210+95*cos(2*a)+60*sin(9*a)+38*cos(21*a));
-            c.save();
-            c.rotate(a);
-            c.beginPath();
-            c.moveTo(280,0);
-            c.quadraticCurveTo(300+length*.4,0,300+length,length*.22*sin(6*a));
-            c.strokeStyle = i%3 ? '#ffb47409' : '#fff1cc0b';
-            c.lineWidth = random()*2;
-            c.stroke();
-            c.restore();
+    function stars(t) {
+        for (let i = 0; i < 380; i++) {
+            const [a,b,z,d,e] = points[i];
+            const depth = 1-(z+t*.018)%1;
+            const x = w*(.5+(a-.5)/depth);
+            const y = h*(.5+(b-.5)/depth);
+            if (x<0 || y<0 || x>w || y>h) continue;
+            const light = (.7+.3*sin(t*(.6+e)+a*500)) * Math.min(1,(1-depth)*7,depth*8);
+            const size = Math.min(1.45, (.3+d**5*.72)/Math.max(.5,depth));
+            const color = e>.85 ? '#ffddb1' : '#cbeaff';
+            if (size>1) glow(ctx,x,y,size*4,color,light*.4);
+            dot(ctx,x,y,size,color,light);
         }
-        for (let i=0;i<420;i++) {
-            const a=random()*tau;
-            glow(c,300*cos(a),300*sin(a),15+random()*54,'#ff6817',.23);
-        }
-    }
-
-    function eclipse(t) {
-        const r = Math.min(w*.38,h*.285);
-        ctx.save();
-        ctx.translate(w/2,h/2);
-        ctx.scale(r/300,r/300);
-        ctx.rotate(.035*t);
-        ctx.drawImage(corona,-800,-800);
-        dot(ctx,0,0,303,'#ffda99',1);
-        dot(ctx,0,0,301,'white',1);
-        dot(ctx,1.5*cos(t*.33),1.5*sin(t*.33),299,'#010104',1);
-        ctx.rotate(-.8+.11*sin(t*.48));
-        ctx.globalCompositeOperation='lighter';
-        glow(ctx,300,0,125,'#ff9b48',.65+.25*sin(t));
-        glow(ctx,300,0,46,'#fff6ca',1);
-        glow(ctx,300,0,20,'white',1);
-        ctx.restore();
     }
 
     function draw(now) {
@@ -176,11 +133,7 @@
         last = now;
         ctx.drawImage(sky,0,0,w,h);
         if (scene===0) snow(time);
-        else if (scene===3) eclipse(time);
-        else {
-            stars(time);
-            if (scene===2) meteor(time);
-        }
+        else stars(time);
         if (visible && !document.hidden && !motion.matches) frame=requestAnimationFrame(draw);
     }
 
@@ -204,7 +157,6 @@
     function select(index) {
         scene=index;
         time=0;
-        if (scene===3 && !corona) makeCorona();
         [...bar.children].forEach((button,i)=>button.setAttribute('aria-pressed',i===scene));
         resize();
     }
@@ -298,7 +250,7 @@
         if (event.ctrlKey || event.metaKey || event.altKey || event.repeat || event.isComposing ||
             event.target.isContentEditable || event.target.matches('input,textarea,select') || motion.matches) return;
         typed=event.key.length===1 ? (typed+event.key.toLowerCase()).slice(-6) : '';
-        if (/^[1-4]$/.test(event.key)) select(Number(event.key)-1);
+        if (/^[12]$/.test(event.key)) select(Number(event.key)-1);
         for (const word of remaining) {
             if (!typed.endsWith(word)) continue;
             remaining.delete(word);
