@@ -19,6 +19,17 @@ def serve(route):
         route.abort()
 
 
+def check_static_sky(page):
+    host = page.locator("#particles-js")
+    expect(host.locator("canvas")).to_have_count(0)
+    expect(host).to_have_css("background-image", 'url("https://portfolio.test/assets/starfield.webp")')
+    page.evaluate("""async () => {
+        const image = new Image();
+        image.src = '/assets/starfield.webp';
+        await image.decode();
+    }""")
+
+
 def check(browser, width):
     reduced = width == 375
     page = browser.new_page(
@@ -45,9 +56,10 @@ def check(browser, width):
     assert page.locator("#particles-js").bounding_box()["height"] == 844
     if reduced:
         expect(page).to_have_title("Lasu Shin | Data Scientist")
-        assert not page.locator("canvas").count()
+        check_static_sky(page)
     else:
         page.locator("#particles-js canvas").wait_for(state="visible")
+        expect(page.locator("#particles-js")).to_have_css("background-image", "none")
         expect(page).to_have_title("lasu")
     assert page.evaluate("""() => [...document.querySelectorAll('.project-card')]
         .every(card => card.offsetWidth <= 300)""")
@@ -164,4 +176,12 @@ if __name__ == "__main__":
         for width in (320, 375, 390, 768, 901, 1280, 1440):
             check(browser, width)
             print(f"{width}px passed")
+        for scripts in (False, True):
+            page = browser.new_page(java_script_enabled=scripts)
+            page.route("**/*", serve)
+            if scripts:
+                page.add_init_script("Object.defineProperty(navigator.connection, 'saveData', {value: true})")
+            page.goto("https://portfolio.test/")
+            check_static_sky(page)
+            page.close()
         browser.close()

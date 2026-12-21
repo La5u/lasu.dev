@@ -253,6 +253,10 @@ h2 {
     overflow: hidden;
 }
 
+#particles-js:empty {
+    background: url('assets/starfield.webp') center / cover no-repeat;
+}
+
 .bounce-canvas {
     position: absolute;
     inset: 0;
