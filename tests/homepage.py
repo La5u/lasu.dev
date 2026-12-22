@@ -90,7 +90,7 @@ def check(browser, width):
     assert not page.locator(".tiles .project-links").count()
     source = page.locator(".hidden-source-link")
     assert source.evaluate("el => getComputedStyle(el).color") == "rgb(0, 0, 0)"
-    page.locator(".research-list a").last.focus()
+    page.locator(".extension-list a").last.focus()
     page.keyboard.press("Tab")
     assert source.evaluate("el => el === document.activeElement")
     expect(source).to_have_css("color", "rgb(255, 255, 255)")

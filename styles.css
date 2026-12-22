@@ -599,7 +599,7 @@ body.recommendations-page {
 }
 
 .portfolio-nav a[aria-current], .portfolio-nav a:hover,
-.section-title a, .research-list span {
+.section-title a {
     color: cyan;
 }
 
@@ -625,11 +625,11 @@ body.recommendations-page {
     margin: 0;
 }
 
-.section-title a, .extension-list a, .research-list a {
+.section-title a, .extension-list a {
     text-decoration: none;
 }
 
-.section-title a:hover, .extension-list a:hover, .research-list a:hover {
+.section-title a:hover, .extension-list a:hover {
     text-decoration: underline;
 }
 
@@ -640,7 +640,7 @@ body.recommendations-page {
     margin-bottom: 4rem;
 }
 
-.extension-list a, .research-list a {
+.extension-list a {
     display: flex;
     align-items: center;
     gap: 1rem;
@@ -651,17 +651,9 @@ body.recommendations-page {
     object-fit: contain;
 }
 
-.research-list a, .paper {
+.paper {
     padding-block: 1rem;
     border-top: 1px solid #333;
-}
-
-.research-list span:first-child {
-    flex: 0 0 6rem;
-}
-
-.research-list span:last-child {
-    margin-left: auto;
 }
 
 .paper {
