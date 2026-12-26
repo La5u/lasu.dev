@@ -36,13 +36,15 @@ body.uncensored-page {
 
 h1 {
   margin: 14px 0 2px;
-  font-size: 36px;
+  font-size: clamp(28px, 7vw, 36px);
   line-height: 1.1;
+  text-wrap: balance;
 }
 
 .version {
   margin-top: 8px;
   font-size: 14px;
+  text-wrap: balance;
 }
 
 .container {
@@ -55,7 +57,7 @@ h1 {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 14px;
+  gap: 8px 14px;
   margin-bottom: 18px;
   font-size: 14px;
 }
@@ -80,8 +82,10 @@ h1 {
 .actions a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
   padding: 9px 14px;
+  min-height: 44px;
   border: 1px solid #cbcbcb;
   border-radius: 999px;
   background: #fff;
@@ -93,6 +97,18 @@ h1 {
 
 .actions a:hover {
   transform: translateY(-1px);
+}
+
+@media (max-width: 32rem) {
+  .actions:has(a:nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 8rem));
+  }
+  .actions a {
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: 14px;
+  }
 }
 
 .browser-icon-img {
@@ -126,6 +142,33 @@ section {
   padding-left: 18px;
   color: #333;
   line-height: 1.65;
+}
+
+.copy li + li {
+  margin-top: 8px;
+}
+
+.settings-example {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.settings-example > :first-child {
+  flex: 1 1 20rem;
+}
+
+.settings-example p:first-child {
+  margin-top: 0;
+}
+
+.settings-example img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
 }
 
 .shots {

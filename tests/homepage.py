@@ -1,5 +1,6 @@
 """Run with python3 tests/homepage.py after installing Playwright and Chromium."""
 
+import json
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -28,6 +29,30 @@ def check_static_sky(page):
         image.src = '/assets/starfield.webp';
         await image.decode();
     }""")
+
+
+def check_images(page):
+    page.evaluate("""() => Promise.all(Array.from(document.images, img => {
+        img.loading = 'eager';
+        return img.decode();
+    }))""")
+
+
+def hrefs(links):
+    return links.evaluate_all("els => els.map(el => el.href)")
+
+
+def check_guides(page, guides, width):
+    for name, (url, *actions) in guides.items():
+        page.goto(url)
+        check_images(page)
+        expect(page.locator("h1")).to_have_text(name)
+        expect(page.locator('.page-nav a[href="/extensions/"]')).to_be_visible()
+        assert hrefs(page.locator(".actions a")) == actions, name
+        data = json.loads(page.locator('script[type="application/ld+json"]').text_content())
+        assert data["name"] == name
+        expect(page.locator(".version")).to_contain_text("v" + data["softwareVersion"])
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (name, width)
 
 
 def check(browser, width):
@@ -79,9 +104,20 @@ def check(browser, width):
     page.keyboard.press("Tab")
     expect(nav.locator("a").nth(1)).to_be_focused()
     expect(nav).to_have_css("opacity", "1")
-    for repo in ("caregraph", "IsItAI"):
+    for repo in ("caregraph", "IsItAI", "grief"):
         assert page.locator(f'a.github-link[href="https://github.com/La5u/{repo}"]').count() == 1
-    assert page.locator(".extension-list a").count() == 3
+    extensions = page.locator('section[aria-labelledby="extensions"] .icon-list a')
+    mods = page.locator('section[aria-labelledby="mods"] .icon-list a')
+    assert extensions.count() == 3
+    expect(mods).to_have_text(["Match & Patch", "ZeroTelemetry"])
+    mod_urls = hrefs(mods)
+    assert mod_urls[0] == "https://www.curseforge.com/minecraft/mc-mods/match-patch"
+    assert mod_urls[1] == "https://github.com/La5u/ZeroTelemetry/releases/latest"
+    check_images(page)
+    for row in (extensions, mods):
+        positions = row.evaluate_all("els => els.map(e => [e.offsetLeft, e.offsetTop])")
+        columns, rows = (len(set(axis)) for axis in zip(*positions))
+        assert (columns, rows) == ((len(positions), 1) if width > 768 else (1, len(positions)))
     cards = page.locator(".tiles article")
     assert cards.count() == 8
     columns = cards.evaluate_all("els => new Set(els.map(e => e.offsetLeft)).size")
@@ -90,9 +126,12 @@ def check(browser, width):
     assert not page.locator(".tiles .project-links").count()
     source = page.locator(".hidden-source-link")
     assert source.evaluate("el => getComputedStyle(el).color") == "rgb(0, 0, 0)"
-    page.locator(".extension-list a").last.focus()
-    page.keyboard.press("Tab")
-    assert source.evaluate("el => el === document.activeElement")
+    extensions.last.focus()
+    profile = page.locator('section[aria-labelledby="mods"] .section-title a')
+    expect(profile).to_have_attribute("href", "https://www.curseforge.com/members/la5u/projects")
+    for link in (profile, *mods.all(), source):
+        page.keyboard.press("Tab")
+        expect(link).to_be_focused()
     expect(source).to_have_css("color", "rgb(255, 255, 255)")
     source.blur()
     page.evaluate("window.scrollTo(0, 0)")
@@ -128,7 +167,7 @@ def check(browser, width):
         expect(banner).to_have_css("filter", "brightness(0.85)")
         assert page.evaluate("window.reveals.length") == 8
 
-    for link in page.locator(".tiles a").all():
+    for link in page.locator(".tiles a, .icon-list a").all():
         link.evaluate("el => el.scrollIntoView({block: 'center'})")
         assert link.evaluate("""link => {
             const r = link.getBoundingClientRect();
@@ -152,7 +191,8 @@ def check(browser, width):
                 }""", arg=previous
             )
 
-    for route, count in [("projects", 19), ("extensions", 5), ("math", 3)]:
+    guides = {}
+    for route, count in [("projects", 22), ("extensions", 5), ("math", 3)]:
         page.locator(f'.portfolio-nav a[href="/{route}/"]').click()
         page.wait_for_url(f"https://portfolio.test/{route}/")
         assert page.locator("article").count() == count
@@ -160,12 +200,18 @@ def check(browser, width):
             assert page.locator(".tiles").count() == 1
             assert page.locator(".tiles article").count() == 10
             assert page.locator("#experiments").count() == 1
+            assert hrefs(page.locator('[aria-labelledby="mods"] .project-links a:first-child')) == mod_urls
+        elif route == "extensions":
+            for card in page.locator("article").all():
+                links = card.locator(".project-links a")
+                guides[card.locator("h2").inner_text()] = hrefs(links)
+                for link in links.all():
+                    link.click(trial=True)
+            assert len(guides) == count
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (route, width)
-        page.evaluate("""() => Promise.all(Array.from(document.images, img => {
-            img.loading = 'eager';
-            return img.decode();
-        }))""")
+        check_images(page)
         assert page.locator(".portfolio-nav").is_visible()
+    check_guides(page, guides, width)
     assert not errors, (width, errors)
     page.close()
 

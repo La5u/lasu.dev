@@ -6,23 +6,23 @@
   <title>ClearFrame Browser Extension | Highlight Loaded Language</title>
   <meta
     name="description"
-    content="Browser extension that highlights authorial choices in text and shows neutral alternatives."
+    content="ClearFrame highlights loaded language, clickbait and vague sources as you read. Inspect the wording or try a neutral alternative."
   />
   <link rel="canonical" href="https://lasu.dev/clearframe/" />
   <meta property="og:title" content="ClearFrame Browser Extension" />
-  <meta property="og:description" content="Highlight authorial choices in text and see neutral alternatives." />
+  <meta property="og:description" content="Spot loaded language, clickbait and vague sources as you read." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://lasu.dev/clearframe/" />
   <meta property="og:site_name" content="lasu.dev" />
   <meta property="og:image" content="https://lasu.dev/clearframe-icon.png" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="ClearFrame Browser Extension" />
-  <meta name="twitter:description" content="Highlight authorial choices in text and see neutral alternatives." />
+  <meta name="twitter:description" content="Spot loaded language, clickbait and vague sources as you read." />
   <meta name="twitter:image" content="https://lasu.dev/clearframe-icon.png" />
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/png" href="../clearframe-icon.png" />
   <link rel="apple-touch-icon" href="../clearframe-icon.png" />
-  <link rel="stylesheet" href="../assets/extension-page.css" />
+  <link rel="stylesheet" href="../assets/extension-page.css?v=a99e48cd7a" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -30,9 +30,10 @@
       "name": "ClearFrame",
       "applicationCategory": "BrowserApplication",
       "operatingSystem": "Chrome, Microsoft Edge, Firefox",
+      "softwareVersion": "1.2.1",
       "url": "https://lasu.dev/clearframe/",
       "image": "https://lasu.dev/clearframe-icon.png",
-      "description": "Browser extension that highlights authorial choices in text and shows neutral alternatives.",
+      "description": "ClearFrame highlights loaded language, clickbait and vague sources as you read.",
       "offers": {
         "@type": "Offer",
         "price": "0",
@@ -48,14 +49,15 @@
 </head>
 <body>
   <header class="banner">
-    <img src="../clearframe-icon.png" alt="ClearFrame icon" class="logo" />
+    <img src="../clearframe-icon.png" width="64" height="64" alt="" class="logo" />
     <h1>ClearFrame</h1>
-    <p class="version">Highlights authorial choices in text and shows neutral alternatives</p>
+    <p class="version">Spot persuasive wording as you read · v1.2.1</p>
   </header>
 
   <main class="container">
     <nav class="page-nav" aria-label="Page navigation">
       <a href="../">Lasu Shin</a>
+      <a href="/extensions/">All extensions</a>
       <a href="../right-side-comments/">Right Side Comments</a>
       <a href="../word-lookup/">Word Lookup</a>
       <a href="../uncensored/">Uncensored YouTube</a>
@@ -81,22 +83,38 @@
       </a>
     </div>
 
-    <section class="shots">
-      <img src="./test-all-types.webp" width="640" height="400" alt="ClearFrame browser extension highlighting loaded language categories" />
-    </section>
-
     <section class="copy">
-      <p>ClearFrame highlights authorial choices in text and shows neutral alternatives. It uses the CSS Custom Highlight API, so pages are marked without rewriting their DOM.</p>
-      <p>Use the popup to choose which categories to track, recolor them, or switch from highlighting to neutral replacements.</p>
+      <p>When a story says “sources say,” who are those sources? ClearFrame highlights phrases like this as you read. Hover over one to see why it matched. The extension checks the wording locally and leaves the judgment to you.</p>
+      <a class="shots" href="./example.webp">
+        <img src="./example.webp" width="700" height="302" alt="In a sample article, ClearFrame flags “Sources say” as vague attribution and highlights “chaos”" />
+      </a>
 
-      <h2>What it catches</h2>
-      <ul>
-        <li><strong>Sensationalism</strong> - clickbait, hype, all-caps emphasis, and reveal-style wording.</li>
-        <li><strong>Framing and sourcing</strong> - loaded framing, vague authority, uncertainty, and distancing language.</li>
-        <li><strong>Judgment and hostility</strong> - moral labels, derogatory phrasing, aggression, and conflict-heavy wording.</li>
-        <li><strong>Softening and agency hiding</strong> - euphemisms, passive phrasing, and wording that makes responsibility harder to see.</li>
-        <li><strong>Style and voice</strong> - colloquialisms, idioms, repeated phrasing, and rhetorical questions.</li>
-      </ul>
+      <h2>Settings in the browser store version</h2>
+      <div class="settings-example">
+        <ul>
+          <li><strong>General</strong> shows the number of matches. Turn on <strong>Reword</strong> to try neutral alternatives or <strong>Remove mode</strong> to hide phrases marked for removal.</li>
+          <li><strong>Monochrome highlights</strong> is on by default. Switch it off to see different colors for different types of language.</li>
+          <li><strong>Customize</strong> lets you switch individual types on or off. Drag a type to change its color.</li>
+          <li><strong>Detected</strong> lists the words and phrases found on this page.</li>
+          <li>Turn on <strong>Feedback tools</strong> to save corrections locally. Select <strong>Copy saved feedback</strong> to copy them.</li>
+        </ul>
+        <img src="./settings.webp" width="320" height="372" loading="lazy" alt="ClearFrame’s General tab showing two matches and monochrome highlights enabled" />
+      </div>
+
+      <h2>Settings and Study mode in the GitHub version</h2>
+      <div class="settings-example">
+        <div>
+          <p>In the <a href="https://github.com/La5u/clearframe#readme">development version</a>, <strong>Wordings flagged</strong> sorts matches into six groups. Select a phrase to jump to it, or use <strong>Pause on this site</strong> to stop highlighting on the current site.</p>
+          <p>Open <strong>Settings</strong> and choose <strong>Strong cues only</strong> (the default), <strong>Standard</strong> or <strong>Everything</strong>. You can limit highlights to headlines or color them by group.</p>
+          <p>Turn on <strong>Study mode</strong> to see the names of the techniques and try two exercises.</p>
+          <ul>
+            <li><strong>Predict first</strong> (<kbd>Alt+Shift+P</kbd>) lets you guess why a phrase was flagged. Select <strong>Show</strong> to reveal the explanation.</li>
+            <li><strong>Swap test</strong> (<kbd>Alt+Shift+R</kbd>) shows a neutral alternative when one is available. Hover to see the original.</li>
+          </ul>
+          <p><strong>Not persuasive here</strong> dismisses the phrase across all sites. Use <strong>Restore all</strong> in Settings to undo dismissals.</p>
+        </div>
+        <img src="./study.webp" width="320" height="600" loading="lazy" alt="ClearFrame settings in the GitHub version with Study mode and Predict first enabled" />
+      </div>
     </section>
   </main>
 

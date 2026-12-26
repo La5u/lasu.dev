@@ -153,6 +153,8 @@ h2 {
 
 .project-card .project-links {
     margin-top: auto;
+    gap: 0.5rem 0.7rem;
+    font-size: 0.9375rem;
 }
 
 /* Extend the primary action over the card while keeping secondary links usable. */
@@ -167,7 +169,8 @@ h2 {
     position: relative;
 }
 
-.project-card h3 {
+.project-card :is(h2, h3) {
+    font-size: 1.17rem;
     margin-bottom: 1rem;
     color: white;
 }
@@ -625,30 +628,35 @@ body.recommendations-page {
     margin: 0;
 }
 
-.section-title a, .extension-list a {
+.section-title a, .icon-list a {
     text-decoration: none;
 }
 
-.section-title a:hover, .extension-list a:hover {
+.section-title a:hover, .icon-list a:hover {
     text-decoration: underline;
 }
 
-.extension-list {
+.icon-list {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.5rem;
     margin-bottom: 4rem;
 }
 
-.extension-list a {
+.icon-list a {
     display: flex;
     align-items: center;
     gap: 1rem;
     color: white;
 }
 
-.extension-list img {
+.icon-list img {
     object-fit: contain;
+    flex-shrink: 0;
+}
+
+[aria-labelledby="mods"] .icon-list img {
+    image-rendering: pixelated;
 }
 
 .paper {
@@ -667,7 +675,7 @@ body.recommendations-page {
 }
 
 @media (max-width: 48rem) {
-    .extension-list {
+    .icon-list {
         grid-template-columns: 1fr;
     }
     .portfolio-nav {
@@ -683,5 +691,16 @@ body.recommendations-page {
     }
     .section-title {
         font-size: 0.875rem;
+    }
+    .project-card .project-links {
+        column-gap: 0.5rem;
+    }
+    .small-item {
+        row-gap: 0.35rem;
+    }
+    .small-item .project-links {
+        grid-column: 1;
+        grid-row: auto;
+        flex-wrap: wrap;
     }
 }

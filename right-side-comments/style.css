@@ -2,74 +2,19 @@
   --extension-brand: #c80000;
 }
 
-.banner {
-  font-size: 14px;
-  font-weight: 600;
-}
-
-.banner p {
-  margin: 8px 0 0;
-}
-
-.version {
-  margin: 0;
-  font-size: 14px;
-}
-
-h2 {
-  margin: 28px 0 10px;
-  font-size: 18px;
-}
-
-.row-title {
-  margin-bottom: 12px;
-}
-
-ul {
-  margin: 0;
-  padding-left: 18px;
-  color: #333;
-  line-height: 1.65;
-}
-
-section.shots {
+.layouts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
   gap: 16px;
-  margin: 24px 0;
 }
 
-section.shots img {
-  border-radius: 10px;
-  width: 100%;
-  height: auto;
+.layouts a {
+  cursor: zoom-in;
 }
 
-.single-shot img {
-  width: 100%;
-  height: auto;
-  border-radius: 10px;
+.layouts img {
   display: block;
-}
-
-.popup-gallery {
-  margin-top: 24px;
-}
-
-.popup-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-  margin-top: 12px;
-  align-items: start;
-}
-
-.popup-grid img {
   width: 100%;
   height: auto;
   border-radius: 10px;
-  display: block;
-  transform: scale(0.84);
-  transform-origin: top center;
 }
-

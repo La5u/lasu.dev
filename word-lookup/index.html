@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Word Lookup Browser Extension | Wiktionary Definitions in Place</title>
-  <meta name="description" content="Word Lookup is a browser extension that shows Wiktionary definitions beside any word you select, in English, French, Spanish, German, Italian, Dutch, Swedish, and Romanian." />
+  <meta name="description" content="Select a word in English, French, Spanish, German, Italian, Dutch, Swedish or Romanian to see its English Wiktionary definition beside it." />
   <link rel="canonical" href="https://lasu.dev/word-lookup/" />
   <meta property="og:title" content="Word Lookup Browser Extension" />
   <meta property="og:description" content="Select a word on any page to see its Wiktionary definition beside it." />
@@ -19,8 +19,8 @@
   <meta name="theme-color" content="#000000" />
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32.png" />
   <link rel="apple-touch-icon" href="./assets/icon-128.png" />
-  <link rel="stylesheet" href="../assets/extension-page.css" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="../assets/extension-page.css?v=a99e48cd7a" />
+  <link rel="stylesheet" href="./style.css?v=a9821bcb5d" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -55,6 +55,7 @@
   <main class="container">
     <nav class="page-nav" aria-label="Page navigation">
       <a href="../">Lasu Shin</a>
+      <a href="/extensions/">All extensions</a>
       <a href="../right-side-comments/">Right Side Comments</a>
       <a href="../clearframe/">ClearFrame</a>
       <a href="../uncensored/">Uncensored YouTube</a>
@@ -77,32 +78,38 @@
     </div>
 
     <section class="hero-shot">
-      <img src="./assets/french.webp" width="1280" height="800" alt="Word Lookup popup defining the French word “pâte” on the French Wikipedia article about croissants" />
+      <a href="./assets/french.webp"><img src="./assets/french.webp" width="1280" height="800" alt="Word Lookup defining “pâte” on the French Wikipedia article about croissants" /></a>
     </section>
 
     <section class="copy">
-      <p>Select a word on any webpage to see its definition in a small popup beside it—no new tab needed. Word Lookup supports English, French, Spanish, German, Italian, Dutch, Swedish, and Romanian.</p>
+      <p>Reading in French? Set <strong>Word language</strong> to French, then select a word like <em lang="fr">pâte</em>. An English definition appears beside the selection, with a link to the full Wiktionary entry.</p>
 
-      <h2>Features</h2>
-      <ul>
-        <li><strong>Definitions in place</strong> — Parts of speech, definitions, and example sentences from English Wiktionary, with a link to the full entry.</li>
-        <li><strong>Inflected forms</strong> — Selecting an inflected form also shows the base word's definitions. <strong>Show all forms</strong> fetches the other base words when a form comes from more than one.</li>
-        <li><strong>Noun gender</strong> — Optionally shows the gender of nouns for supported languages.</li>
-        <li><strong>History</strong> — Keeps your last 100 lookups, with links to Wiktionary. You can clear it at any time.</li>
-        <li><strong>Settings</strong> — Turn lookups, examples, noun genders, the loading indicator, and “no entry found” messages on or off.</li>
-      </ul>
+      <h2>Toolbar settings</h2>
+      <div class="settings-example">
+        <ul>
+          <li><strong>Word language</strong> starts on English. You can also choose French, Spanish, German, Italian, Dutch, Swedish or Romanian. Definitions stay in English.</li>
+          <li><strong>Enable lookups</strong> lets you pause lookups while you select text for other reasons.</li>
+          <li><strong>Show example sentences</strong> and <strong>Show noun gender</strong> are on by default. Gender is available for the seven languages other than English.</li>
+          <li><strong>Show “no entry found”</strong> and <strong>Show loading indicator</strong> are off by default.</li>
+        </ul>
+        <img src="./assets/settings.webp" width="330" height="332" loading="lazy" alt="Word Lookup Settings tab with English selected and examples and noun gender enabled" />
+      </div>
+
+      <h2>Word forms and history</h2>
+      <p>For inflected words, Word Lookup also shows the base form. If more than one matches, choose <strong>Show all forms</strong> to fetch the others.</p>
+      <p><strong>History</strong> keeps the last 100 distinct combinations of base word and language. Open an entry in Wiktionary or select <strong>Clear all</strong> to empty the list.</p>
     </section>
 
     <section class="shot-grid" aria-label="More screenshots">
-      <img src="./assets/spanish.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Word Lookup popup on the Spanish Wikipedia article about chocolate" />
-      <img src="./assets/german.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Word Lookup popup on the German Wikipedia article about coffee" />
-      <img src="./assets/italian.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Word Lookup popup on the Italian Wikipedia article about gelato" />
-      <img src="./assets/swedish.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Word Lookup popup on the Swedish Wikipedia article about cinnamon buns" />
+      <a href="./assets/spanish.webp"><img src="./assets/spanish.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Word Lookup on the Spanish Wikipedia article about chocolate" /></a>
+      <a href="./assets/german.webp"><img src="./assets/german.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Word Lookup on the German Wikipedia article about coffee" /></a>
+      <a href="./assets/italian.webp"><img src="./assets/italian.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Word Lookup on the Italian Wikipedia article about gelato" /></a>
+      <a href="./assets/swedish.webp"><img src="./assets/swedish.webp" width="1280" height="800" loading="lazy" decoding="async" alt="Word Lookup on the Swedish Wikipedia article about cinnamon buns" /></a>
     </section>
 
     <section class="copy">
       <h2>Privacy</h2>
-      <p>The selected word is sent to <a href="https://en.wiktionary.org/">English Wiktionary</a> for its definition, and to <a href="https://www.apertium.org/">Apertium</a> only when noun genders are enabled. Word Lookup has no server of its own. Your settings and lookup history stay in your browser; failed lookups are not recorded.</p>
+      <p>Word Lookup sends the selected word to <a href="https://en.wiktionary.org/">English Wiktionary</a> for its definition. It also asks <a href="https://www.apertium.org/">Apertium</a> about gender when that option is on and the language supports it. Settings and history stay in your browser. Failed lookups are skipped.</p>
 
       <h2>Credits</h2>
       <p>Definitions and examples come from English Wiktionary contributors and are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Noun analysis is provided by Apertium. Word Lookup is not endorsed by or affiliated with the Wikimedia Foundation.</p>

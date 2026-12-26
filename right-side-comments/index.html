@@ -6,7 +6,7 @@
   <title>Right Side Comments Browser Extension | YouTube Sidebar Comments</title>
   <meta
     name="description"
-    content="Right Side Comments is a browser extension that moves YouTube comments to the right sidebar on watch pages, replacing recommendations with the conversation."
+    content="Read YouTube comments beside the video, resize the sidebar and move related videos to a grid below the description."
     />
   <link rel="canonical" href="https://lasu.dev/right-side-comments/" />
   <meta property="og:title" content="Right Side Comments Browser Extension" />
@@ -21,8 +21,8 @@
   <meta name="twitter:image" content="https://lasu.dev/right-side-comments/assets/icon128.png" />
   <link rel="icon" type="image/png" href="./assets/icon.png" />
   <link rel="apple-touch-icon" href="./assets/icon128.png" />
-  <link rel="stylesheet" href="../assets/extension-page.css" />
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="../assets/extension-page.css?v=a99e48cd7a" />
+  <link rel="stylesheet" href="./style.css?v=37b73c0fcc" />
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -30,7 +30,7 @@
       "name": "Right Side Comments",
       "applicationCategory": "BrowserApplication",
       "operatingSystem": "Chrome, Microsoft Edge, Firefox",
-      "softwareVersion": "2.11.0",
+      "softwareVersion": "2.12.1",
       "url": "https://lasu.dev/right-side-comments/",
       "image": "https://lasu.dev/right-side-comments/assets/icon128.png",
       "description": "Right Side Comments moves YouTube comments to the right sidebar on watch pages.",
@@ -47,16 +47,17 @@
     }
   </script>
 </head>
-  <body>
+<body>
   <header class="banner">
     <img src="./assets/icon128.png" width="64" height="64" alt="Right Side Comments icon" class="logo" />
     <h1>Right Side Comments</h1>
-    <p class="version">v2.11.0</p>
+    <p class="version">Read YouTube comments beside the video · v2.12.1</p>
   </header>
 
   <main class="container">
     <nav class="page-nav" aria-label="Page navigation">
       <a href="../">Lasu Shin</a>
+      <a href="/extensions/">All extensions</a>
       <a href="../word-lookup/">Word Lookup</a>
       <a href="../clearframe/">ClearFrame</a>
       <a href="../uncensored/">Uncensored YouTube</a>
@@ -64,7 +65,7 @@
     </nav>
 
     <div class="actions">
-      <a href="https://chromewebstore.google.com/detail/right-side-commments/dbbdaiekbopmfbjdchgggfeabapnacnh" target="_blank" rel="noopener noreferrer" aria-label="Install from Chrome Web Store">
+      <a href="https://chromewebstore.google.com/detail/right-side-comments/dbbdaiekbopmfbjdchgggfeabapnacnh" target="_blank" rel="noopener noreferrer" aria-label="Install from Chrome Web Store">
         <img class="browser-icon-img" src="../assets/browser-icons/chrome.svg" alt="" aria-hidden="true" />
         <span>Chrome</span>
       </a>
@@ -82,54 +83,50 @@
       </a>
     </div>
 
-    <h2 class="row-title">Default comments</h2>
-    <section class="shots">
-      <img src="./assets/images/light_mode_layout.webp" width="1280" height="800" alt="Light mode layout" />
-      <img src="./assets/images/dark_mode_layout.webp" width="1280" height="800" alt="Dark mode layout" />
-    </section>
-
-    <section class="single-shot">
-      <h2>Built-in comments</h2>
-      <img src="./assets/images/builtin-comments.webp" width="1845" height="738" loading="lazy" decoding="async" alt="Built-in comments layout" />
-    </section>
-
-    <section class="popup-gallery">
-      <h2>Popup</h2>
-      <div class="popup-grid">
-        <img src="./assets/images/light_mode.webp" width="300" height="413" loading="lazy" decoding="async" alt="Popup in light mode" />
-        <img src="./assets/images/dark_mode.webp" width="300" height="413" loading="lazy" decoding="async" alt="Popup in dark mode" />
-        <img src="./assets/images/light_mode_expanded.webp" width="300" height="616" loading="lazy" decoding="async" alt="Expanded popup in light mode" />
-        <img src="./assets/images/dark_mode_expanded.webp" width="300" height="616" loading="lazy" decoding="async" alt="Expanded popup in dark mode" />
+    <section class="copy">
+      <p>Keep the video in view as you scroll through comments. To give the conversation more room, open the extension and set <strong>Related videos</strong> to <strong>Grid</strong>.</p>
+      <div class="layouts">
+        <a href="./assets/images/light_mode_layout.webp"><img src="./assets/images/light_mode_layout.webp" width="1280" height="800" alt="YouTube with comments beside the video in light mode" /></a>
+        <a href="./assets/images/dark_mode_layout.webp"><img src="./assets/images/dark_mode_layout.webp" width="1280" height="800" alt="YouTube with comments beside the video in dark mode" /></a>
       </div>
-    </section>
 
-    <section>
-      <p>Right Side Comments is a browser extension that moves YouTube comments to the right sidebar on watch pages, so the conversation stays next to the video instead of below it.</p>
-      <h2>Behavior</h2>
-      <ul>
-        <li><strong>Extension</strong> — Turn the whole extension on or off (Ctrl+Shift+Y).</li>
-        <li><strong>Sidebar</strong> — Choose between the custom right-side comments layout, the built-in panel, or disabled.</li>
-        <li><strong>Expand description</strong> — Expand when the extension is enabled; collapse when disabled.</li>
-        <li><strong>Related videos</strong> — Show or hide related videos.</li>
-        <li><strong>Spoiler mode</strong> — Blur the comments until you hover over them. An eye button next to the comments switches the blur off and on.</li>
-        <li><strong>Theme</strong> — Switch the popup between light and dark mode.</li>
-      </ul>
-      <h2>Advanced</h2>
-      <ul>
-        <li><strong>Fullscreen comments</strong> — Use YouTube's fullscreen comments button while fullscreen is active.</li>
-        <li><strong>Hide scrollbar</strong> — Hide scrollbars on the comments area. Supports inner (comments section) and outer (entire sidebar) scrollbars separately.</li>
-        <li><strong>Comments width</strong> — Adjust the width of the comments area (15-40%) for both <code>Default</code> and <code>Built-in</code> sidebar modes, with a local reset control.</li>
-        <li><strong>Compact comments</strong> — Tighter comment spacing.</li>
-        <li><strong>Pin comments</strong> — Place comments at the very top of the sidebar, above everything else, instead of just above related videos.</li>
-        <li><strong>Static comment box</strong> — Keeps a fixed container in place while comments load, preventing UI layout shifts.</li>
-        <li><strong>Hide side margins</strong> — Remove spacing on the left and right sides of the video.</li>
-      </ul>
-      <h2>Shortcut</h2>
-      <ul>
-        <li>Windows: <code>Ctrl+Shift+Y</code>.</li>
-        <li>macOS: <code>Command+Shift+Y</code>.</li>
-        <li>Linux: <code>Ctrl+Shift+U</code>.</li>
-      </ul>
+      <h2>Sidebar settings</h2>
+      <p>These screenshots show v2.12.1. If your popup has a width slider instead of <strong>Drag to resize</strong>, your browser has an earlier version.</p>
+      <div class="settings-example">
+        <ul>
+          <li><strong>Sidebar</strong> moves comments to the right by default. Choose <strong>Built-in</strong> for YouTube’s own panel or <strong>Disabled</strong> to leave comments below the video.</li>
+          <li><strong>Related videos</strong> starts on <strong>Sidebar</strong>. Choose <strong>Grid</strong> to move recommendations below the description or <strong>Hidden</strong> to hide them. Grid needs an active sidebar and room for two columns.</li>
+          <li><strong>Expand description</strong> opens the description automatically. It starts on.</li>
+          <li><strong>Fullscreen comments</strong> uses YouTube’s comments button when you enter fullscreen.</li>
+          <li><strong>Spoiler mode</strong> blurs comments until you hover. Use the eye button to switch the blur on or off.</li>
+          <li>Under <strong>Hide scrollbar</strong>, <strong>Inner</strong> hides the Default panel’s scrollbar and starts on. <strong>Outer</strong> hides the whole sidebar’s scrollbar and starts off.</li>
+        </ul>
+        <img src="./assets/images/popup-default.webp" width="240" height="337" alt="Default sidebar settings with related videos in the sidebar and the description expanded" />
+      </div>
+
+      <h2>Advanced settings</h2>
+      <div class="settings-example">
+        <div>
+          <p>Turn on <strong>Drag to resize</strong> and pull the handle between the video and the sidebar. Both Default and Built-in support widths from 15% to 40%, space permitting. Your width stays saved when you hide the handle. Select <strong>Reset</strong> to restore the original width.</p>
+          <p>Only the <strong>Default</strong> sidebar has these four controls. The first two start on.</p>
+          <ul>
+            <li><strong>Compact comments</strong> reduces the space between comments.</li>
+            <li><strong>Fixed height</strong> keeps the panel steady while comments load. Turn it off to let short threads shrink the panel.</li>
+            <li><strong>Pin comments</strong> puts the conversation above everything else in the sidebar.</li>
+            <li><strong>Hide side margins</strong> removes the space on either side of the video.</li>
+          </ul>
+        </div>
+        <img src="./assets/images/popup-grid.webp" width="240" height="485" loading="lazy" alt="Advanced settings in dark mode with Grid and Drag to resize enabled" />
+      </div>
+
+      <h2>Shortcuts and reset</h2>
+      <p>Use the <strong>Extension</strong> switch or press <kbd>Ctrl+Shift+Y</kbd> on Windows, <kbd>Command+Shift+Y</kbd> on macOS or <kbd>Ctrl+Shift+U</kbd> on Linux. The popup shows your assigned shortcut.</p>
+      <p>The sun or moon changes the popup theme. <strong>Reset settings</strong> restores all defaults.</p>
+
+      <h2>YouTube’s built-in panel</h2>
+      <div class="layouts">
+        <a href="./assets/images/builtin-comments.webp"><img src="./assets/images/builtin-comments.webp" width="1845" height="738" loading="lazy" decoding="async" alt="YouTube’s built-in comments panel open to the right of the video" /></a>
+      </div>
     </section>
   </main>
 
