@@ -27,16 +27,6 @@
   mask-image: url('/assets/icons/github.svg');
 }
 
-.site-icon--linkedin {
-  -webkit-mask-image: url('/assets/icons/linkedin.svg');
-  mask-image: url('/assets/icons/linkedin.svg');
-}
-
-.site-icon--telegram {
-  -webkit-mask-image: url('/assets/icons/telegram.svg');
-  mask-image: url('/assets/icons/telegram.svg');
-}
-
 .site-icon--app-store-ios {
   -webkit-mask-image: url('/assets/icons/app-store-ios.svg');
   mask-image: url('/assets/icons/app-store-ios.svg');

@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+  <!-- Only the nebula scales with the viewport. The star layers use CSS pixels
+       and different periods so they don't line up in a repeating grid. -->
+  <defs>
+    <radialGradient id="violet" gradientTransform="translate(.28 .71) rotate(-40) scale(1.3 .49) translate(-.5 -.5)">
+      <stop stop-color="#211b40" stop-opacity=".73"/>
+      <stop offset="1" stop-color="#211b40" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="blue" gradientTransform="translate(.69 .32) rotate(-38) scale(1.42 .47) translate(-.5 -.5)">
+      <stop stop-color="#10334a" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#10334a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#fff"/>
+      <stop offset=".14" stop-color="#d9edff" stop-opacity=".9"/>
+      <stop offset=".24" stop-color="#a4d8ff" stop-opacity=".18"/>
+      <stop offset=".5" stop-color="#84bfff" stop-opacity=".045"/>
+      <stop offset="1" stop-color="#84bfff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="band" x2="1" y2="1">
+      <stop offset=".24" stop-color="white" stop-opacity="0"/>
+      <stop offset=".5" stop-color="white"/>
+      <stop offset=".76" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="milky-way">
+      <rect width="100%" height="100%" fill="url(#band)"/>
+    </mask>
+    <pattern id="dust" width="179" height="157" patternUnits="userSpaceOnUse" patternTransform="rotate(31)" stroke-linecap="round">
+      <path stroke="#c4ddff" stroke-width="0.8" opacity="0.42"
+            d="M83 130h0M97 9h0M47 59h0M133 150h0M176 35h0M175 99h0M86 100h0M156 103h0M22 31h0M115 75h0
+               M134 103h0M124 83h0M56 47h0M27 80h0M143 17h0M164 148h0M81 114h0M72 69h0M20 19h0M149 30h0
+               M38 22h0M175 119h0M163 103h0M107 30h0M38 152h0M153 126h0M16 61h0M146 69h0M12 68h0M68 139h0
+               M133 18h0M90 132h0M23 145h0M106 78h0M135 128h0M46 114h0M29 22h0M159 81h0M174 41h0M150 135h0
+               M132 96h0M173 90h0M63 11h0M6 85h0M91 153h0M12 63h0M146 75h0M134 118h0M41 100h0M92 44h0
+               M6 97h0M108 65h0M115 14h0M124 82h0M151 47h0M109 98h0M34 119h0M31 15h0M129 64h0M62 7h0
+               M78 77h0M38 25h0M144 141h0M61 41h0M83 72h0M114 130h0M168 49h0M146 49h0M163 117h0M166 142h0
+               M76 123h0M130 29h0M173 74h0M125 106h0M104 121h0M21 62h0M15 68h0M75 125h0M38 35h0M134 110h0
+               M88 60h0M91 40h0M132 51h0M29 122h0M123 120h0M133 51h0M53 138h0M153 3h0M88 27h0M163 106h0
+               M92 27h0M4 54h0M21 24h0M152 77h0M40 61h0M57 32h0M165 122h0M136 99h0M151 113h0M39 67h0
+               M22 109h0M149 144h0M135 137h0M87 56h0M15 107h0M41 68h0M54 35h0M10 137h0M122 135h0M49 139h0
+               M130 83h0M32 97h0M60 68h0M18 14h0M161 36h0M162 22h0M146 149h0M90 61h0M145 32h0M164 36h0
+               M5 37h0M23 51h0"/>
+    </pattern>
+    <pattern id="faint" width="293" height="269" patternUnits="userSpaceOnUse" patternTransform="rotate(13)" stroke-linecap="round">
+      <path stroke="#c4ddff" stroke-width="0.9" opacity="0.28"
+            d="M272 60h0M164 72h0M112 191h0M289 51h0M102 241h0M91 162h0M66 133h0M89 196h0M218 48h0M143 14h0
+               M254 233h0M175 245h0M48 114h0M89 107h0M167 112h0M56 196h0M173 25h0M58 8h0M74 191h0M268 24h0
+               M110 237h0M154 150h0M21 141h0M69 192h0M123 152h0M153 154h0M227 173h0M168 56h0M63 72h0M176 108h0
+               M267 65h0M21 16h0M199 103h0M277 256h0M230 205h0M158 214h0M239 6h0M133 176h0M86 123h0M244 54h0
+               M49 9h0M268 105h0M154 106h0M132 132h0M22 157h0M181 146h0M61 24h0M143 191h0M232 82h0M41 31h0
+               M276 180h0M267 17h0M115 263h0M163 224h0M81 169h0M37 95h0M129 225h0M265 117h0M157 28h0M242 137h0
+               M162 98h0M285 242h0M162 197h0M77 36h0M214 187h0M120 220h0M37 33h0M200 33h0M148 157h0M37 214h0
+               M100 205h0M58 100h0M259 243h0M14 247h0M203 176h0M258 139h0M51 201h0M38 83h0M3 96h0M80 205h0
+               M146 13h0M214 180h0M55 185h0M19 198h0M81 211h0M81 4h0M227 262h0M66 122h0M108 211h0M65 87h0
+               M97 222h0M111 78h0M43 4h0M105 97h0M169 136h0M141 20h0M89 128h0M120 140h0M128 229h0M247 54h0
+               M154 184h0M279 192h0M239 208h0M137 221h0M274 181h0M191 100h0M68 78h0M188 29h0M116 154h0"/>
+      <path stroke="#c4ddff" stroke-width="1.3" opacity="0.46"
+            d="M226 116h0M67 38h0M272 143h0M161 201h0M22 131h0M188 259h0M121 79h0M226 139h0M274 243h0M191 14h0
+               M74 192h0M251 109h0M257 20h0M186 158h0M172 208h0M160 265h0M93 175h0M255 160h0M217 172h0M250 74h0
+               M198 258h0M6 77h0M207 90h0M74 177h0M241 95h0M124 24h0M287 104h0M175 122h0M227 187h0M72 49h0
+               M207 164h0M270 256h0M219 247h0M113 162h0M34 244h0M11 25h0M149 159h0"/>
+    </pattern>
+    <pattern id="stars" width="541" height="469" patternUnits="userSpaceOnUse" patternTransform="rotate(-23)" stroke-linecap="round">
+      <path stroke="#c4ddff" stroke-width="1.5" opacity="0.65"
+            d="M128 444h0M144 70h0M480 295h0M26 273h0M122 266h0M84 49h0M442 438h0M294 368h0M106 184h0M41 213h0
+               M306 148h0M361 424h0M315 137h0M173 403h0M60 419h0M101 142h0M224 463h0M104 36h0M169 43h0M466 418h0
+               M57 261h0M177 68h0M213 285h0M381 62h0M49 215h0M178 304h0M109 21h0M268 15h0M131 78h0M386 18h0
+               M161 4h0M348 127h0M71 154h0M95 456h0M464 392h0M194 164h0M37 240h0M80 379h0M214 408h0M66 376h0
+               M529 232h0M378 31h0M145 125h0M260 231h0M49 63h0M395 464h0M15 186h0M85 444h0M224 366h0M257 102h0
+               M309 382h0M242 364h0M36 133h0M179 196h0M56 356h0M526 63h0M201 239h0M533 37h0M488 112h0M381 119h0
+               M437 228h0M475 142h0M500 315h0M174 24h0M404 26h0M508 325h0M102 49h0M473 361h0M5 52h0"/>
+      <path stroke="#ffe7c6" stroke-width="1.8" opacity="0.72"
+            d="M369 139h0M537 447h0M419 337h0M121 190h0M312 275h0M516 172h0M40 20h0M19 427h0M404 260h0M446 41h0
+               M36 261h0M37 345h0M533 379h0M85 432h0M115 324h0M408 290h0M43 370h0M408 363h0"/>
+    </pattern>
+    <pattern id="bright" width="997" height="773" patternUnits="userSpaceOnUse" patternTransform="rotate(-29)" fill="url(#halo)">
+      <circle cx="214" cy="298" r="6"/>
+      <circle cx="279" cy="638" r="4"/>
+      <circle cx="80" cy="346" r="7"/>
+      <circle cx="870" cy="170" r="5"/>
+      <circle cx="672" cy="107" r="4"/>
+      <circle cx="259" cy="563" r="8"/>
+      <circle cx="357" cy="332" r="5"/>
+      <circle cx="703" cy="236" r="6"/>
+      <circle cx="583" cy="70" r="4"/>
+      <circle cx="694" cy="396" r="7"/>
+      <circle cx="160" cy="325" r="5"/>
+      <circle cx="496" cy="42" r="4"/>
+      <circle cx="191" cy="356" r="8"/>
+      <circle cx="509" cy="75" r="5"/>
+      <circle cx="926" cy="20" r="6"/>
+      <circle cx="232" cy="238" r="4"/>
+      <circle cx="386" cy="615" r="7"/>
+      <circle cx="960" cy="677" r="5"/>
+      <circle cx="931" cy="685" r="4"/>
+      <circle cx="925" cy="499" r="8"/>
+      <circle cx="900" cy="699" r="5"/>
+      <circle cx="182" cy="210" r="6"/>
+    </pattern>
+  </defs>
+  <rect width="100%" height="100%" fill="#010207"/>
+  <rect width="100%" height="100%" fill="url(#violet)"/>
+  <rect width="100%" height="100%" fill="url(#blue)"/>
+  <rect width="100%" height="100%" fill="url(#dust)" mask="url(#milky-way)"/>
+  <rect width="100%" height="100%" fill="url(#faint)"/>
+  <rect width="100%" height="100%" fill="url(#stars)"/>
+  <rect width="100%" height="100%" fill="url(#bright)"/>
+</svg>

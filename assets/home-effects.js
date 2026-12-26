@@ -1,6 +1,6 @@
 window.startSky = function (host, scene) {
     const canvas = document.createElement('canvas');
-    canvas.className = 'bounce-canvas';
+    canvas.className = `bounce-canvas ${scene}`;
     host.replaceChildren(canvas);
     const ctx = canvas.getContext('2d');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -8,8 +8,7 @@ window.startSky = function (host, scene) {
     const tau = PI * 2;
     const sample = n => Array.from({length: n}, random);
     let w, h, frame, last, visible = true, time = 0;
-    let sky;
-    const points = Array.from({length: 2400}, () => sample(6));
+    const points = Array.from({length: scene === 'snow' ? 2400 : 380}, () => sample(6));
 
     function glow(c, x, y, radius, color, strength) {
         const g = c.createRadialGradient(x, y, 0, x, y, radius);
@@ -28,30 +27,6 @@ window.startSky = function (host, scene) {
         c.arc(x, y, radius, 0, tau);
         c.fill();
         c.globalAlpha = 1;
-    }
-
-    function makeSky() {
-        sky = document.createElement('canvas');
-        sky.width = canvas.width;
-        sky.height = canvas.height;
-        const c = sky.getContext('2d');
-        c.scale(sky.width/w, sky.height/h);
-        c.fillStyle = '#010207';
-        c.fillRect(0, 0, w, h);
-        if (scene === 'snow') {
-            glow(c, w*.35, 0, Math.max(w,h)*.85, '#234161', .55);
-            return;
-        }
-        // A diffuse band of dust behind the brighter moving stars.
-        c.globalCompositeOperation = 'lighter';
-        for (let i=0; i<18000; i++) {
-            const x = random()*w;
-            const y = h*(.93 - x/w*.88 + (random()+random()+random()-1.5)*.33);
-            const color = x < w*.45 ? '#7764cf' : '#489cca';
-            if (i<350) glow(c, x, y, h*(.02+random()*.2), color, .009);
-            else dot(c, x, y, random()*.7, '#c2daff', random()*.42);
-        }
-        for (const [x,y,z] of points) dot(c,x*w,y*h,z*.7,'#cee5ff',z*.5);
     }
 
     // Build the six arms once. Distant crystals are too small to resolve.
@@ -95,8 +70,7 @@ window.startSky = function (host, scene) {
     }
 
     function stars(t) {
-        for (let i = 0; i < 380; i++) {
-            const [a,b,z,d,e] = points[i];
+        for (const [a,b,z,d,e] of points) {
             const depth = 1-(z+t*.018)%1;
             const x = w*(.5+(a-.5)/depth);
             const y = h*(.5+(b-.5)/depth);
@@ -112,7 +86,7 @@ window.startSky = function (host, scene) {
     function draw(now) {
         if (last) time += Math.max(0, Math.min(.05,(now-last)/1000));
         last = now;
-        ctx.drawImage(sky,0,0,w,h);
+        ctx.clearRect(0,0,w,h);
         if (scene === 'snow') snow(time);
         else stars(time);
         if (visible && !document.hidden && !motion.matches) frame=requestAnimationFrame(draw);
@@ -127,11 +101,11 @@ window.startSky = function (host, scene) {
     function resize() {
         w=host.clientWidth;
         h=host.clientHeight;
+        if (!w || !h) return;
         const scale=Math.min(devicePixelRatio,2);
-        canvas.width=w*scale;
-        canvas.height=h*scale;
-        ctx.setTransform(scale,0,0,scale,0,0);
-        makeSky();
+        canvas.width=Math.round(w*scale);
+        canvas.height=Math.round(h*scale);
+        ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
         restart();
     }
 

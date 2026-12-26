@@ -256,8 +256,13 @@ h2 {
     overflow: hidden;
 }
 
-#particles-js:empty {
-    background: url('assets/starfield.webp') center / cover no-repeat;
+#particles-js:empty,
+.bounce-canvas.starfield {
+    background: #010207 url('assets/starfield.svg') center / 100% 100% no-repeat;
+}
+
+.bounce-canvas.snow {
+    background: radial-gradient(circle max(85vw, 85dvh) at 35% 0, #2341618c, transparent) #010207;
 }
 
 .bounce-canvas {

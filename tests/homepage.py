@@ -23,12 +23,31 @@ def serve(route):
 def check_static_sky(page):
     host = page.locator("#particles-js")
     expect(host.locator("canvas")).to_have_count(0)
-    expect(host).to_have_css("background-image", 'url("https://portfolio.test/assets/starfield.webp")')
+    expect(host).to_have_css("background-image", 'url("https://portfolio.test/assets/starfield.svg")')
+    expect(host).to_have_css("background-size", "100% 100%")
     page.evaluate("""async () => {
         const image = new Image();
-        image.src = '/assets/starfield.webp';
+        image.src = '/assets/starfield.svg';
         await image.decode();
     }""")
+
+
+def check_sky_canvas(browser, scene):
+    # Start each scene directly without the homepage's random selection.
+    page = browser.new_page(
+        viewport={"width": 901, "height": 513}, device_scale_factor=1.5, reduced_motion="reduce"
+    )
+    page.route("**/*", serve)
+    page.goto("https://portfolio.test/")
+    page.evaluate("scene => startSky(document.querySelector('#particles-js'), scene)", scene)
+    canvas = page.locator(f"#particles-js canvas.{scene}")
+    expect(canvas).to_have_attribute("width", "1352")
+    expect(canvas).to_have_attribute("height", "770")
+    if scene == "starfield":
+        expect(canvas).to_have_css("background-image", 'url("https://portfolio.test/assets/starfield.svg")')
+    else:
+        assert "radial-gradient" in canvas.evaluate("el => getComputedStyle(el).backgroundImage")
+    page.close()
 
 
 def check_images(page):
@@ -40,6 +59,12 @@ def check_images(page):
 
 def hrefs(links):
     return links.evaluate_all("els => els.map(el => el.href)")
+
+
+def check_contacts(page):
+    assert hrefs(page.locator(".social-links a")) == [
+        "mailto:lasushin@proton.me", "https://github.com/La5u"
+    ]
 
 
 def check_guides(page, guides, width):
@@ -104,8 +129,15 @@ def check(browser, width):
     page.keyboard.press("Tab")
     expect(nav.locator("a").nth(1)).to_be_focused()
     expect(nav).to_have_css("opacity", "1")
-    for repo in ("caregraph", "IsItAI", "grief"):
+    check_contacts(page)
+    profile_links = json.loads(page.locator('script[type="application/ld+json"]').text_content())["sameAs"]
+    assert profile_links == ["https://github.com/La5u", "https://www.curseforge.com/members/la5u/projects"]
+    for repo in ("caregraph", "grief"):
         assert page.locator(f'a.github-link[href="https://github.com/La5u/{repo}"]').count() == 1
+    mosaic = 'a.project-target[href="https://github.com/La5u/hyprmosaic"]'
+    ai = 'a.project-target[href="https://isitai.lasu.dev"]'
+    expect(page.locator(mosaic)).to_have_text("hyprmosaic")
+    expect(page.locator(ai)).to_have_count(0)
     extensions = page.locator('section[aria-labelledby="extensions"] .icon-list a')
     mods = page.locator('section[aria-labelledby="mods"] .icon-list a')
     assert extensions.count() == 3
@@ -196,9 +228,12 @@ def check(browser, width):
         page.locator(f'.portfolio-nav a[href="/{route}/"]').click()
         page.wait_for_url(f"https://portfolio.test/{route}/")
         assert page.locator("article").count() == count
+        check_contacts(page)
         if route == "projects":
             assert page.locator(".tiles").count() == 1
             assert page.locator(".tiles article").count() == 10
+            expect(page.locator(mosaic)).to_have_count(1)
+            expect(page.locator(ai)).to_have_count(1)
             assert page.locator("#experiments").count() == 1
             assert hrefs(page.locator('[aria-labelledby="mods"] .project-links a:first-child')) == mod_urls
         elif route == "extensions":
@@ -222,6 +257,8 @@ if __name__ == "__main__":
         for width in (320, 375, 390, 768, 901, 1280, 1440):
             check(browser, width)
             print(f"{width}px passed")
+        for scene in ("starfield", "snow"):
+            check_sky_canvas(browser, scene)
         for scripts in (False, True):
             page = browser.new_page(java_script_enabled=scripts)
             page.route("**/*", serve)
