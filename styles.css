@@ -254,11 +254,18 @@ h2 {
     position: absolute;
     inset: 0;
     overflow: hidden;
+    --starfield: #010207 url('assets/starfield.svg') center / 100% 100% no-repeat;
 }
 
-#particles-js:empty,
+@media (prefers-reduced-motion: reduce), (scripting: none) {
+    #particles-js:empty {
+        background: var(--starfield);
+    }
+}
+
+#particles-js.static-sky:empty,
 .bounce-canvas.starfield {
-    background: #010207 url('assets/starfield.svg') center / 100% 100% no-repeat;
+    background: var(--starfield);
 }
 
 .bounce-canvas.snow {

@@ -32,6 +32,32 @@ def check_static_sky(page):
     }""")
 
 
+def check_scene_loading(browser, roll, script, canvas):
+    page = browser.new_page(reduced_motion="no-preference")
+    page.route("**/*", serve)
+    # Force just the scene choice, leaving randomness inside the animation alone.
+    page.add_init_script(f"""
+        const random = Math.random;
+        Math.random = () => {{ Math.random = random; return {roll}; }};
+    """)
+    requests = []
+    page.on("request", lambda request: requests.append(urlsplit(request.url).path))
+    # Keep the container empty long enough to inspect the loading state.
+    pending = []
+    page.route(script, lambda route: pending.append(route))
+    with page.expect_request(script):
+        page.goto("https://portfolio.test/", wait_until="commit")
+    host = page.locator("#particles-js")
+    expect(host).to_be_visible()
+    expect(host.locator("canvas")).to_have_count(0)
+    background = host.evaluate("el => getComputedStyle(el).backgroundImage")
+    serve(pending.pop())
+    assert background == "none", background
+    expect(host.locator(canvas)).to_be_visible()
+    assert "/assets/starfield.svg" not in requests, requests
+    page.close()
+
+
 def check_sky_canvas(browser, scene):
     # Start each scene directly without the homepage's random selection.
     page = browser.new_page(
@@ -276,6 +302,9 @@ if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
         check_legal(browser)
+        check_scene_loading(browser, 0.05, "**/app.js*", "canvas.snow")
+        check_scene_loading(browser, 0.4, "**/app.js*", 'canvas[class="bounce-canvas"]')
+        check_scene_loading(browser, 0.8, "**/particles.min.js", "canvas.particles-js-canvas-el")
         for width in (320, 375, 390, 768, 901, 1280, 1440):
             check(browser, width)
             print(f"{width}px passed")

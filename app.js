@@ -52,11 +52,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (animate) window.enableSecretEffects();
     const roll = Math.random();
-    if (animate && roll < 0.2) {
+    if (!animate) {
+        animationContainer.classList.add('static-sky');
+    } else if (roll < 0.2) {
         window.startSky(animationContainer, roll < 0.1 ? 'snow' : 'starfield');
-    } else if (animate && roll < 0.6 && window.startBounceAnimation) {
+    } else if (roll < 0.6 && window.startBounceAnimation) {
         window.startBounceAnimation(animationContainer);
-    } else if (animate && window.particlesConfig) {
+    } else if (window.particlesConfig) {
         const script = document.createElement('script');
         script.src = 'assets/vendor/particles.min.js';
         script.onload = () => {
