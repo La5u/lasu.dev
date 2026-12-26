@@ -3,87 +3,170 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Legal notice and privacy | Lasu Shin</title>
-  <meta name="description" content="Legal notice and privacy information for lasu.dev and related sites.">
+  <title>Legal &amp; privacy | Lasu Shin</title>
+  <meta name="description" content="Who publishes lasu.dev, how the sites and extensions use data, and how to exercise your rights.">
   <link rel="icon" type="image/png" href="/favicon.png">
   <style>
-    :root { color-scheme: light dark; }
-    body { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; font: 1rem/1.6 system-ui, sans-serif; }
-    h1 { font-size: 1.6rem; line-height: 1.25; } h2 { font-size: 1.1rem; margin-top: 1.75rem; }
+    :root {
+      color-scheme: light dark;
+      --text: #333338;
+      --heading: #111;
+      --muted: #61616a;
+      --line: #dfdfe3;
+      --link: #00677a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        background: #000;
+        --text: #d4d4d8;
+        --heading: #f4f4f5;
+        --muted: #a1a1aa;
+        --line: #2e2e32;
+        --link: #77e4ed;
+      }
+    }
+    body {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 5vw, 3rem) 1.25rem 3rem;
+      font: 1rem/1.55 system-ui, sans-serif;
+      color: var(--text);
+      overflow-wrap: anywhere;
+    }
+    nav { display: flex; justify-content: space-between; font-size: .9rem; }
+    nav a { padding-block: .35rem; color: var(--muted); text-decoration: none; }
+    h1 { font-size: clamp(1.6rem, 4vw, 2rem); line-height: 1.2; margin: 1.5rem 0 1rem; text-wrap: balance; }
+    h1, strong, summary { color: var(--heading); }
+    p { margin: 0 0 1rem; }
+    a { color: var(--link); text-underline-offset: .18em; }
+    a:hover, a:focus-visible { text-decoration: underline; color: var(--heading); }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    details { border-top: 1px solid var(--line); }
+    details:first-of-type { margin-top: 1.6rem; }
+    details:last-child { border-bottom: 1px solid var(--line); }
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .9rem .25rem .9rem 0;
+      cursor: pointer;
+      font-weight: 550;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "";
+      flex: 0 0 .45rem;
+      height: .45rem;
+      border: solid var(--muted);
+      border-width: 0 1.5px 1.5px 0;
+      transform: rotate(45deg);
+    }
+    details[open] summary::after { transform: rotate(225deg); }
+    summary:hover, summary:focus-visible { color: var(--link); }
+    [id] { scroll-margin-top: 4rem; }
     @supports selector(:has(*)) {
       #fr { display: none; }
       main:has(#fr:target, #fr :target) #fr { display: block; }
       main:has(#fr:target, #fr :target) #en { display: none; }
     }
-    @supports not selector(:has(*)) {
-      #fr { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #8884; }
+    @media print {
+      :root { color-scheme: light; background: white; }
+      body { max-width: none; padding: 0; font: 11pt/1.4 system-ui, sans-serif; }
+      body, a, strong, h1, summary { color: black; }
+      summary { break-after: avoid; }
+      nav, summary::after { display: none; }
+      details::details-content { content-visibility: visible; display: block; }
     }
   </style>
 </head>
 <body>
 <main>
-  <div id="en">
-  <h1>Legal notice and privacy</h1>
-  <p><a href="/">Back to lasu.dev</a> · <a href="#fr">Version française</a></p>
+  <article id="en">
+    <nav aria-label="Navigation">
+      <a href="/">← lasu.dev</a>
+      <a href="#fr" lang="fr" hreflang="fr">Français</a>
+    </nav>
+    <h1>Legal &amp; privacy</h1>
+    <p><strong>Lasu Shin</strong> is the non-professional publisher, publication director and data controller for these sites.</p>
+    <p>These sites have no accounts, ads, analytics or first-party cookies. Hosts use connection data, including your IP address, to serve and protect these sites. Display preferences stay in your browser.</p>
+    <p>Email <a href="mailto:lasushin@proton.me">lasushin@proton.me</a> to access, correct or delete your data, restrict its use or object to processing. I’ll reply within a month. You can also complain to a data protection authority, such as France’s <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
 
-  <h2>Sites covered</h2>
-  <p>lasu.dev, including its blog and browser-extension pages; carboncost.me; parsimony.lasu.dev; isitai.lasu.dev; grief.lasu.dev; la5u.github.io/asteroids; and the <a href="#epstein">Epstein files graph</a>. <a href="https://contracts.lasu.dev/privacy.html">Bidwatch</a> and <a href="https://caregraph.lasu.dev/about.html">CareGraph</a> have their own notices.</p>
+    <details>
+      <summary>Sites and hosting</summary>
+      <p>This notice covers lasu.dev, its blog and extension pages, carboncost.me, parsimony.lasu.dev, isitai.lasu.dev, grief.lasu.dev, la5u.github.io/asteroids and the <a href="#epstein">Epstein files graph</a>.</p>
+      <p><a href="https://contracts.lasu.dev/privacy.html">Bidwatch</a> and <a href="https://caregraph.lasu.dev/about.html">CareGraph</a> have separate notices.</p>
+      <p><strong>Cloudflare, Inc.</strong> hosts the sites except Asteroids. 101 Townsend Street, San Francisco, CA 94107, USA · +1 650 319 8930</p>
+      <p><strong>GitHub, Inc.</strong> hosts Asteroids. 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA · +1 877 448 4820</p>
+      <p>The legal basis is the legitimate interest in site security under GDPR Article 6(1)(f). Each host sets its own retention periods. US transfers rely on the EU–US Data Privacy Framework or standard contractual clauses.</p>
+    </details>
 
-  <h2>Publisher</h2>
-  <p>These sites are published by <strong>Lasu Shin</strong>, a private person acting in a non-professional capacity, who is the director of publication and the data controller. Contact: <a href="mailto:lasushin@proton.me">lasushin@proton.me</a>.</p>
+    <details>
+      <summary>Browser extensions</summary>
+      <p>ClearFrame, Uncensored YouTube, Right Side Comments and Similar Subreddits for Reddit run locally. Your browser stores their settings. They send me no data.</p>
+      <p>ClearFrame preferences can sync through your browser account if you enable sync.</p>
+      <p>Word Lookup sends the selected word to English Wiktionary and sometimes Apertium. Both services receive your IP address when contacted.</p>
+    </details>
 
-  <h2>Hosts</h2>
-  <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, United States, telephone +1 650 319 8930.</p>
-  <p>la5u.github.io/asteroids only: GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States, telephone +1 877 448 4820.</p>
+    <details>
+      <summary>YouTube clips on grief.lasu.dev</summary>
+      <p>The YouTube player loads only with your consent. <a href="https://policies.google.com/privacy">Google</a> may then receive your IP address and set cookies. You can withdraw consent on the page.</p>
+    </details>
 
-  <h2>Visitors' data</h2>
-  <p>There are no accounts, analytics or advertising, and these sites set no cookies themselves. Like any host, Cloudflare and GitHub process technical connection data, including IP addresses, to deliver and protect the sites. The legal basis is the legitimate interest in running a secure website (GDPR Article 6(1)(f)). These providers keep that data under their own retention rules. They are based in the United States; transfers rely on the EU-U.S. Data Privacy Framework or the standard contractual clauses in their data processing terms.</p>
-  <p>Preferences, such as a theme or display setting, stay in your browser's local storage and are not sent to the publisher.</p>
+    <details>
+      <summary>Epstein files graph</summary>
+      <div id="epstein">
+        <p><strong>A link implies no wrongdoing or knowledge of a crime.</strong> The graph connects names, organisations and addresses through shared mentions or records such as email headers. Automated extraction from scans can be wrong.</p>
+        <p>“Survivor of” reports an allegation from a cited source. It proves no offence. A shared mention makes no allegation. “Flew together” means a flight log lists both people. Reported convictions come only from cited sources. These labels are unverified and may be incomplete or outdated.</p>
+        <p>The graph helps the public, journalists and researchers search records released by US authorities. Public understanding is the legitimate interest (GDPR Article 6(1)(f)). Journalistic exemptions may apply under GDPR Article 85 and Article 80 of France’s Data Protection Act.</p>
+        <p>Survivors appear only under court labels or pseudonyms. I remove their names and contact details. Codes replace private individuals’ email addresses and phone numbers.</p>
+        <p>For corrections or removal, <a href="mailto:lasushin@proton.me">email me</a> with the entry in question.</p>
+      </div>
+    </details>
+  </article>
 
-  <h2>YouTube clips on grief.lasu.dev</h2>
-  <p>Clips play in YouTube's player. It loads only after you agree on the page. YouTube (Google) may then set cookies and receive your IP address, under <a href="https://policies.google.com/privacy">Google's privacy policy</a>. The page has a link to withdraw that choice.</p>
+  <article id="fr" lang="fr">
+    <nav aria-label="Navigation">
+      <a href="/">← lasu.dev</a>
+      <a href="#en" lang="en" hreflang="en">English</a>
+    </nav>
+    <h1>Mentions légales et confidentialité</h1>
+    <p><strong>Lasu Shin</strong>, éditeur non professionnel de ces sites, est directeur de la publication et responsable du traitement.</p>
+    <p>Ces sites n’ont ni compte, ni publicité, ni mesure d’audience. Ils ne déposent eux-mêmes aucun cookie. Les hébergeurs utilisent vos données de connexion, dont votre adresse IP, pour assurer l’accès aux sites et leur sécurité. Vos préférences d’affichage restent dans votre navigateur.</p>
+    <p>Écrivez à <a href="mailto:lasushin@proton.me">lasushin@proton.me</a> pour accéder à vos données, les rectifier, les effacer, limiter leur traitement ou vous y opposer. Je répondrai sous un mois. Vous pouvez aussi saisir une autorité de contrôle, comme la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a> en France.</p>
 
-  <h2>Browser extensions</h2>
-  <p>ClearFrame, Uncensored YouTube, Right Side Comments and Similar Subreddits for Reddit work locally and send nothing to the publisher. Their settings are stored by your browser; ClearFrame's settings may sync through your browser account if you have browser sync on. Right Side Comments opens its page on lasu.dev once, when installed. Word Lookup sends the word you select to English Wiktionary and, in some cases, to Apertium, which also receive your IP address.</p>
+    <details>
+      <summary>Sites et hébergement</summary>
+      <p>Cette notice couvre lasu.dev, son blog et ses pages d’extensions, carboncost.me, parsimony.lasu.dev, isitai.lasu.dev, grief.lasu.dev, la5u.github.io/asteroids et le <a href="#epstein-fr">graphe des documents Epstein</a>.</p>
+      <p><a href="https://contracts.lasu.dev/privacy.html">Bidwatch</a> et <a href="https://caregraph.lasu.dev/about.html">CareGraph</a> ont leurs propres mentions.</p>
+      <p><strong>Cloudflare, Inc.</strong> héberge les sites sauf Asteroids. 101 Townsend Street, San Francisco, CA 94107, États-Unis · +1 650 319 8930</p>
+      <p><strong>GitHub, Inc.</strong> héberge Asteroids. 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis · +1 877 448 4820</p>
+      <p>La sécurité des sites relève de l’intérêt légitime (article 6.1.f du RGPD). Chaque hébergeur fixe ses durées de conservation. Les transferts vers les États-Unis reposent sur le cadre de protection des données UE–États-Unis ou les clauses contractuelles types.</p>
+    </details>
 
-  <h2 id="epstein">Epstein files graph</h2>
-  <p>The Epstein files graph is a tool for finding documents in the files released by U.S. authorities. A person, company or address appearing in the graph, or a link between two of them, only means that they are mentioned together, or that a record such as an email header connects them, in those documents. A “survivor of” link repeats an allegation recorded in a cited source; an allegation is not a proven offence. Being named in the same document as a survivor is not an allegation. A “flew together” link comes from flight logs; being on the same flight does not imply knowledge of or involvement in any offence. Markers such as a reported conviction repeat a cited source and never come from allegations or associations; they are unverified, incomplete and may be out of date. It does not mean, and must not be read as meaning, that anyone did anything wrong or knew of any crime. Names and links are extracted automatically from scanned documents and may be wrong.</p>
-  <p>The purpose is to inform the public and to help journalists and researchers find documents. The legal basis is the legitimate interest in public understanding of the released files (GDPR Article 6(1)(f)). The processing is for journalistic purposes, for which Article 85 of the GDPR and Article 80 of the French Loi Informatique et Libertés provide exemptions. Survivors are never named: they appear only under court designators or pseudonyms, and their names and contact details are removed from all published content. The email addresses and phone numbers of private individuals are replaced by pseudonymous codes; the real values are not published. The publisher, host and your rights are as stated on this page. To ask for a correction or removal, write to <a href="mailto:lasushin@proton.me">lasushin@proton.me</a> and name the entry concerned.</p>
+    <details>
+      <summary>Extensions de navigateur</summary>
+      <p>ClearFrame, Uncensored YouTube, Right Side Comments et Similar Subreddits for Reddit fonctionnent localement. Votre navigateur conserve leurs réglages. Ces extensions ne me transmettent aucune donnée.</p>
+      <p>Votre compte de navigateur peut synchroniser les préférences de ClearFrame si vous activez cette option.</p>
+      <p>Word Lookup envoie le mot sélectionné au Wiktionnaire anglais et parfois à Apertium. Chaque service contacté reçoit votre adresse IP.</p>
+    </details>
 
-  <h2>Your rights</h2>
-  <p>You can ask for access, correction, erasure or restriction, and you can object to processing, by writing to <a href="mailto:lasushin@proton.me">lasushin@proton.me</a>. You will get an answer within one month. You may also complain to a data protection authority; in France this is the <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
+    <details>
+      <summary>Extraits YouTube sur grief.lasu.dev</summary>
+      <p>Le lecteur YouTube se charge uniquement avec votre accord. <a href="https://policies.google.com/privacy?hl=fr">Google</a> peut alors recevoir votre adresse IP et déposer des cookies. Vous pouvez retirer votre accord sur la page.</p>
+    </details>
 
-  </div>
-  <div id="fr" lang="fr">
-  <h1 lang="fr">Mentions légales et confidentialité</h1>
-  <p><a href="/">Retour à lasu.dev</a> · <a href="#en">English version</a></p>
-  <h2>Sites concernés</h2>
-  <p>lasu.dev, y compris son blog et ses pages d’extensions de navigateur ; carboncost.me ; parsimony.lasu.dev ; isitai.lasu.dev ; grief.lasu.dev ; la5u.github.io/asteroids ; et le <a href="#epstein-fr">graphe des documents Epstein</a>. <a href="https://contracts.lasu.dev/privacy.html">Bidwatch</a> et <a href="https://caregraph.lasu.dev/about.html">CareGraph</a> ont leurs propres mentions.</p>
-
-  <h2>Éditeur</h2>
-  <p>Ces sites sont édités par <strong>Lasu Shin</strong>, personne physique agissant à titre non professionnel, directeur de la publication et responsable du traitement. Contact : <a href="mailto:lasushin@proton.me">lasushin@proton.me</a>.</p>
-
-  <h2>Hébergeurs</h2>
-  <p>Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis, téléphone +1 650 319 8930.</p>
-  <p>Pour la5u.github.io/asteroids uniquement : GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis, téléphone +1 877 448 4820.</p>
-
-  <h2>Données des visiteurs</h2>
-  <p>Il n’y a ni compte, ni mesure d’audience, ni publicité, et ces sites ne déposent eux-mêmes aucun cookie. Comme tout hébergeur, Cloudflare et GitHub traitent des données techniques de connexion, dont les adresses IP, pour fournir et protéger les sites. La base légale est l’intérêt légitime à exploiter un site sécurisé (article 6.1.f du RGPD). Ces prestataires conservent ces données selon leurs propres règles. Ils sont établis aux États-Unis ; les transferts reposent sur le cadre de protection des données UE-États-Unis ou sur les clauses contractuelles types de leurs conditions de traitement des données.</p>
-  <p>Les préférences, comme un thème ou un réglage d’affichage, restent dans le stockage local de votre navigateur et ne sont pas transmises à l’éditeur.</p>
-
-  <h2>Extraits YouTube sur grief.lasu.dev</h2>
-  <p>Les extraits sont lus dans le lecteur de YouTube, qui ne se charge qu’après votre accord sur la page. YouTube (Google) peut alors déposer des cookies et recevoir votre adresse IP, selon la <a href="https://policies.google.com/privacy?hl=fr">politique de confidentialité de Google</a>. Un lien sur la page permet de retirer ce choix.</p>
-
-  <h2>Extensions de navigateur</h2>
-  <p>ClearFrame, Uncensored YouTube, Right Side Comments et Similar Subreddits for Reddit fonctionnent localement et n’envoient rien à l’éditeur. Leurs réglages sont stockés par votre navigateur ; ceux de ClearFrame peuvent être synchronisés via votre compte de navigateur si la synchronisation est activée. Right Side Comments ouvre sa page sur lasu.dev une fois, à l’installation. Word Lookup envoie le mot sélectionné au Wiktionnaire anglais et, dans certains cas, à Apertium, qui reçoivent aussi votre adresse IP.</p>
-
-  <h2 id="epstein-fr">Graphe des documents Epstein</h2>
-  <p>Le graphe des documents Epstein est un outil de recherche dans les documents rendus publics par les autorités américaines. La présence d’une personne, d’une société ou d’une adresse dans le graphe, ou d’un lien entre deux d’entre elles, signifie seulement qu’elles sont mentionnées ensemble, ou qu’un élément comme un en-tête d’e-mail les relie, dans ces documents. Un lien « survivor of » (victime de) reprend une allégation consignée dans une source citée ; une allégation n’est pas une infraction prouvée. Être nommé dans le même document qu’une victime n’est pas une allégation. Un lien « même vol » provient des registres de vol ; avoir été sur le même vol n’implique ni connaissance ni participation à une infraction. Les indications comme une condamnation signalée reprennent une source citée et ne proviennent jamais d’allégations ou d’associations ; elles ne sont pas vérifiées, sont incomplètes et peuvent être dépassées. Elle ne signifie pas, et ne doit pas être lue comme signifiant, que quiconque a commis une faute ou avait connaissance d’une infraction. Les noms et les liens sont extraits automatiquement de documents numérisés et peuvent être erronés.</p>
-  <p>L’objectif est d’informer le public et d’aider journalistes et chercheurs à retrouver des documents. La base légale est l’intérêt légitime à la compréhension par le public des documents publiés (article 6.1.f du RGPD). Le traitement poursuit des fins de journalisme, pour lesquelles l’article 85 du RGPD et l’article 80 de la loi Informatique et Libertés prévoient des dérogations. Les victimes ne sont jamais nommées : elles n’apparaissent que sous des désignations judiciaires ou des pseudonymes, et leurs noms et coordonnées sont retirés de tout le contenu publié. Les adresses e-mail et numéros de téléphone des particuliers sont remplacés par des codes pseudonymes ; les valeurs réelles ne sont pas publiées. L’éditeur, l’hébergeur et vos droits sont indiqués sur cette page. Pour demander une rectification ou un retrait, écrivez à <a href="mailto:lasushin@proton.me">lasushin@proton.me</a> en indiquant l’entrée concernée.</p>
-
-  <h2>Vos droits</h2>
-  <p>Vous pouvez demander l’accès, la rectification, l’effacement ou la limitation, et vous opposer au traitement, en écrivant à <a href="mailto:lasushin@proton.me">lasushin@proton.me</a>. Une réponse vous sera apportée dans un délai d’un mois. Vous pouvez aussi saisir une autorité de protection des données ; en France, la <a href="https://www.cnil.fr/fr/plaintes">CNIL</a>.</p>
-  </div>
+    <details>
+      <summary>Graphe des documents Epstein</summary>
+      <div id="epstein-fr">
+        <p><strong>Un lien n’implique ni faute ni connaissance d’une infraction.</strong> Le graphe relie des noms, des organisations et des adresses cités ensemble ou associés par un document, par exemple un en-tête de courriel. L’extraction automatique des documents numérisés peut comporter des erreurs.</p>
+        <p>« Survivor of » reprend une allégation tirée d’une source citée. Elle ne vaut pas preuve. Une mention commune ne constitue aucune accusation. « Flew together » indique seulement un vol commun selon les registres. Les condamnations signalées proviennent des sources citées, sans déduction à partir des liens. Ces indications ne sont pas vérifiées et peuvent être incomplètes ou dépassées.</p>
+        <p>Le graphe aide le public, les journalistes et les chercheurs à consulter les documents publiés par les autorités américaines. L’intérêt légitime est l’information du public (article 6.1.f du RGPD). Des dérogations à des fins journalistiques sont possibles (article 85 du RGPD et article 80 de la loi Informatique et Libertés).</p>
+        <p>Les victimes figurent uniquement sous un pseudonyme ou une désignation judiciaire. Je retire leurs noms et coordonnées. Des codes remplacent les adresses électroniques et numéros de téléphone des particuliers.</p>
+        <p>Pour une rectification ou un retrait, <a href="mailto:lasushin@proton.me">écrivez-moi</a> en précisant l’entrée concernée.</p>
+      </div>
+    </details>
+  </article>
 </main>
 </body>
 </html>

@@ -65,6 +65,26 @@ def check_contacts(page):
     assert hrefs(page.locator(".social-links a")) == [
         "mailto:lasushin@proton.me", "https://github.com/La5u"
     ]
+    expect(page.locator('footer a[href="/legal/"]')).to_be_visible()
+
+
+def check_legal(browser):
+    page = browser.new_page(viewport={"width": 320, "height": 700}, java_script_enabled=False)
+    page.route("**/*", serve)
+    page.goto("https://portfolio.test/legal/")
+    for language, target in [("en", "epstein"), ("fr", "epstein-fr")]:
+        notice = page.locator(f"#{language}")
+        expect(notice).to_be_visible()
+        expect(page.locator("article:visible")).to_have_count(1)
+        expect(notice.locator('a[href^="mailto:"]').first).to_be_visible()
+        expect(notice.locator("details[open]")).to_have_count(0)
+        notice.locator("summary").first.press("Space")
+        notice.locator(f'a[href="#{target}"]').click()
+        expect(page.locator(f"#{target}")).to_be_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+        notice.locator("nav a[hreflang]").click()
+    expect(page.locator("#en")).to_be_visible()
+    page.close()
 
 
 def check_guides(page, guides, width):
@@ -73,6 +93,7 @@ def check_guides(page, guides, width):
         check_images(page)
         expect(page.locator("h1")).to_have_text(name)
         expect(page.locator('.page-nav a[href="/extensions/"]')).to_be_visible()
+        expect(page.locator('footer a[href="/legal/"]')).to_be_visible()
         assert hrefs(page.locator(".actions a")) == actions, name
         data = json.loads(page.locator('script[type="application/ld+json"]').text_content())
         assert data["name"] == name
@@ -254,6 +275,7 @@ def check(browser, width):
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
+        check_legal(browser)
         for width in (320, 375, 390, 768, 901, 1280, 1440):
             check(browser, width)
             print(f"{width}px passed")

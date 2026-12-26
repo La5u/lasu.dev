@@ -91,6 +91,26 @@
   text-align: center;
 }
 
+.site-footer .copyright {
+  margin: 0;
+  color: var(--site-muted);
+  font-size: 0.8125rem;
+  line-height: 1.5rem;
+}
+
+.site-footer .copyright a {
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.site-footer .copyright a:hover,
+.site-footer .copyright a:focus-visible {
+  color: var(--site-fg);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
 .site-footer .social-links {
   display: flex;
   flex-wrap: wrap;
@@ -136,9 +156,4 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
   }
-}
-
-.site-footer .copyright a {
-    color: white;
-    text-decoration: none;
 }
