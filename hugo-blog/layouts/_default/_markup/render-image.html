@@ -1,0 +1,27 @@
+{{- $src := .Destination -}}
+{{- $image := .Page.Resources.Get $src -}}
+{{- $loading := cond (or .Page.Params.lazyImages (gt .Ordinal 0)) "lazy" "eager" -}}
+{{- with $image -}}
+  {{- $src = .RelPermalink -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}" loading="{{ $loading }}"
+  {{- with .Title }} title="{{ . }}"{{ end }}
+  {{- with $image }}
+    {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType }}
+      {{- $variants := slice -}}
+      {{- range slice 400 760 1140 1520 -}}
+        {{- if lt . $image.Width -}}
+          {{- $resized := $image.Resize (printf "%dx q85" .) -}}
+          {{- $variants = $variants | append (printf "%s %dw" $resized.RelPermalink $resized.Width) -}}
+        {{- end -}}
+      {{- end -}}
+      {{- if le .Width 1520 -}}
+        {{- $variants = $variants | append (printf "%s %dw" .RelPermalink .Width) -}}
+      {{- end }}
+      width="{{ .Width }}" height="{{ .Height }}"
+      {{- if gt (len $variants) 1 }}
+      srcset="{{ delimit $variants ", " }}"
+      sizes="(max-width: {{ add (math.Min 760 .Width) 32 }}px) calc(100vw - 32px), {{ math.Min 760 .Width }}px"
+      {{- end }}
+    {{- end }}
+  {{- end }}>

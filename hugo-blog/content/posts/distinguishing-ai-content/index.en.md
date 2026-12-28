@@ -9,15 +9,14 @@ tags:
 ---
 AI generated content is harder to distinguish every day. Here are some websites I can recommend, where you can test your AI radar.
 
-### Easy
+## Easy
 - [WhichFaceIsReal.com](https://whichfaceisreal.com/) — Faces
 
-### Medium
-- [Microsoft Real or Not](https://www.realornotquiz.com/)
+## Medium
 - [SightEngine](https://sightengine.com/ai-or-not)
 - [AIvsReal](https://ai-vs-real.com/)
 
-### Hard
+## Hard
 - [r/isthisai](https://www.reddit.com/r/isthisai/) — community discussion
 - [Slopcheck](https://slopcheck.co/) — AI content detection
 

@@ -1,20 +1,32 @@
-<nav class="site-nav" aria-label="Primary navigation">
+{{ if .IsHome }}
+  <a class="skip" href="#posts-list">{{ i18n "skipPosts" }}</a>
+{{ else }}
+  <a class="skip" href="#article">{{ i18n "skipArticle" }}</a>
+{{ end }}
+<nav class="site-nav" aria-label="{{ i18n "nav" }}">
   <div class="site-nav__inner">
     <div class="site-nav__links">
-      <a href="/">Home</a>
-      <a href="{{ .Site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>Blog</a>
-      <a href="/recommendations/">Recommendations</a>
-      <a href="/#projects">Projects</a>
+      <a href="/">{{ i18n "home" }}</a>
+      <a href="{{ .Site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>{{ .Site.Title }}</a>
+      <a href="/recommendations/">{{ i18n "recommendations" }}</a>
+      <a href="/#projects">{{ i18n "projects" }}</a>
     </div>
     <div class="site-nav__languages">
       {{ if .IsTranslated }}
         {{ range .AllTranslations }}
-          {{ $label := or .Language.Params.label .Language.Lang }}
-          {{ if eq .Language.Lang $.Site.Language.Lang }}
-            <span class="active">{{ $label }}</span>
+          {{ if eq .Lang $.Lang }}
+            <span class="active">{{ .Site.Params.label }}</span>
           {{ else }}
-            <a href="{{ .RelPermalink }}">{{ $label }}</a>
+            <a href="{{ .RelPermalink }}" lang="{{ .Lang }}" hreflang="{{ .Lang }}"
+              {{ if $.IsHome }}
+                {{ $archive := partialCached "archive.html" .Site .Lang }}
+                data-filters="{{ delimit $archive.available "|" }}"
+              {{ end }}>{{ .Site.Params.label }}</a>
           {{ end }}
+        {{ end }}
+      {{ else }}
+        {{ range .Site.Home.Translations }}
+          <a href="{{ .RelPermalink }}" lang="{{ .Lang }}" hreflang="{{ .Lang }}">{{ .Site.Params.archiveLabel }}</a>
         {{ end }}
       {{ end }}
     </div>

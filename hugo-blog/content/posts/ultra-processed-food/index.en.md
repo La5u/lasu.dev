@@ -3,6 +3,7 @@ title: "Ultra-Processed Food"
 date: 2026-03-07
 slug: "ultra-processed-food"
 description: "The dangers of ultra-processed foods."
+image: "ultraprocessed_eng.jpg"
 tags:
   - nutrition
   - health
@@ -10,7 +11,7 @@ tags:
 sources:
   - https://www.bmj.com/content/384/bmj-2023-077310
 ---
-_Auto-translated from the original Russian post._
+_Auto-translated from the [original Russian post]({{< relref path="/posts/ultra-processed-food" lang="ru" >}})._
 
 ![Ultra-processed foods](ultraprocessed_eng.jpg)
 
@@ -32,6 +33,6 @@ Research published in the [British Medical Journal](https://www.bmj.com/content/
 
 This kind of food can also contribute to deficiencies in micronutrients such as iron, minerals, and vitamins.
 
-### What can you do?
+## What can you do?
 
 Before buying, check the ingredient list and the total number of ingredients. Try to choose whole foods and minimally processed foods more often.

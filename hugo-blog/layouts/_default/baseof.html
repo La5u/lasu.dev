@@ -21,32 +21,13 @@
   {{ end }}
   {{ $ogType := "website" }}
   {{ if .IsPage }}{{ $ogType = "article" }}{{ end }}
-  {{ $shareImage := "https://lasu.dev/favicon.png" }}
-  {{ if .IsPage }}
-    {{ with .Params.image }}
-      {{ $imageParam := . }}
-      {{ with $.Resources.GetMatch $imageParam }}
-        {{ $shareImage = .Permalink }}
-      {{ else }}
-        {{ $shareImage = $imageParam | absURL }}
-      {{ end }}
+  {{ $shareImage := "/og-image.png" | absURL }}
+  {{ with or .Params.image (index (.Params.images | default slice) 0) }}
+    {{ $src := . }}
+    {{ with $.Resources.Get $src }}
+      {{ $shareImage = .Permalink }}
     {{ else }}
-      {{ with .Params.images }}
-        {{ with index . 0 }}
-          {{ $imageParam := . }}
-          {{ with $.Resources.GetMatch $imageParam }}
-            {{ $shareImage = .Permalink }}
-          {{ else }}
-            {{ $shareImage = $imageParam | absURL }}
-          {{ end }}
-        {{ end }}
-      {{ else }}
-        {{ with .Resources.ByType "image" }}
-          {{ with index . 0 }}
-            {{ $shareImage = .Permalink }}
-          {{ end }}
-        {{ end }}
-      {{ end }}
+      {{ $shareImage = $src | absURL }}
     {{ end }}
   {{ end }}
   <head>
@@ -57,13 +38,16 @@
     <meta name="author" content="{{ $author }}" />
     <title>{{ $pageTitle }}</title>
     <link rel="canonical" href="{{ .Permalink }}">
+    {{ with .Site.Home.OutputFormats.Get "RSS" }}
+      <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $.Site.Title }} | {{ $author }} ({{ $.Site.Params.label }})">
+    {{ end }}
     <meta property="og:title" content="{{ $pageTitle }}" />
     <meta property="og:description" content="{{ $description }}" />
     <meta property="og:type" content="{{ $ogType }}" />
     <meta property="og:url" content="{{ .Permalink }}" />
     <meta property="og:site_name" content="{{ .Site.Params.ogSiteName | default .Site.Title }}" />
     <meta property="og:image" content="{{ $shareImage }}" />
-    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{{ $pageTitle }}" />
     <meta name="twitter:description" content="{{ $description }}" />
     <meta name="twitter:image" content="{{ $shareImage }}" />
@@ -88,7 +72,7 @@
     {{ end }}
     <link rel="icon" type="image/png" href="/favicon.png">
     <link rel="stylesheet" href="/assets/site-chrome.css?v=ef6617769d">
-    <link rel="stylesheet" href="{{ "styles.css" | relURL }}" />
+    <link rel="stylesheet" href="{{ "styles.css" | relURL }}?v={{ substr (sha256 (readFile "static/styles.css")) 0 10 }}" />
     {{ if .IsPage }}
       <script type="application/ld+json">
         {{ jsonify (dict
@@ -96,6 +80,8 @@
           "@type" "BlogPosting"
           "headline" .Title
           "description" $description
+          "image" $shareImage
+          "inLanguage" .Lang
           "url" .Permalink
           "mainEntityOfPage" .Permalink
           "datePublished" (.Date.Format "2006-01-02T15:04:05Z07:00")
@@ -111,6 +97,8 @@
           "@type" "Blog"
           "name" .Site.Title
           "description" $description
+          "image" $shareImage
+          "inLanguage" .Lang
           "url" .Permalink
           "publisher" (dict "@type" "Person" "name" $author "url" "https://lasu.dev/")
         ) | safeJS }}
@@ -118,23 +106,25 @@
     {{ end }}
   </head>
 
-  <body class="bg">
+  <body>
     {{ partial "nav.html" . }}
     <main class="container">
       {{ block "main" . }}{{ end }}
     </main>
     <footer class="site-footer">
-      <p class="copyright">© Lasu Shin <span data-current-year>2026</span> · <a href="/legal/">Legal</a></p>
-      <nav class="social-links">
-        <a href="mailto:lasushin@proton.me" target="_blank" rel="noreferrer" class="social-icon" aria-label="Email Lasu Shin">
+      <p class="copyright">© {{ $author }} <span data-current-year>{{ now.Year }}</span> · <a href="/legal/">{{ i18n "legal" }}</a></p>
+      <nav class="social-links" aria-label="{{ i18n "contact" }}">
+        <a href="mailto:lasushin@proton.me" target="_blank" rel="noreferrer" class="social-icon" aria-label="{{ i18n "email" }}">
           <span class="site-icon site-icon--envelope" aria-hidden="true"></span>
         </a>
-        <a href="https://github.com/La5u" target="_blank" rel="noreferrer" class="social-icon" aria-label="Lasu Shin on GitHub">
+        <a href="https://github.com/La5u" target="_blank" rel="noreferrer" class="social-icon" aria-label="{{ i18n "github" }}">
           <span class="site-icon site-icon--github" aria-hidden="true"></span>
         </a>
       </nav>
     </footer>
-    <script defer src="{{ "blog.js" | relURL }}"></script>
+    {{ if .IsHome }}
+      <script defer src="{{ "blog.js" | relURL }}?v={{ substr (sha256 (readFile "static/blog.js")) 0 10 }}"></script>
+    {{ end }}
     <script defer src="/assets/site-chrome.js"></script>
   </body>
 </html>

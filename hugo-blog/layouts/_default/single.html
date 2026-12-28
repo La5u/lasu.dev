@@ -1,32 +1,25 @@
 {{ define "main" }}
-  <section class="postpage">
-    <article class="article">
-      <h1 class="h1">{{ .Title }}</h1>
-      <p class="meta">
-        {{ .Date | time.Format ":date_long" }}
-        {{ if and .Lastmod (gt .Lastmod.Unix .Date.Unix) }}
-          · {{ if eq $.Site.Language.Lang "ru" }}Обновлено{{ else }}Updated{{ end }} {{ .Lastmod | time.Format ":date_long" }}
-        {{ end }}
-      </p>
-      {{ with .Params.tags }}
-        <p class="taglist">
-          {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
-        </p>
+  <article class="article" id="article" tabindex="-1">
+    <h1>{{ .Title }}</h1>
+    <p class="meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      {{ if gt .Lastmod.Unix .Date.Unix }}
+        · {{ i18n "updated" }}
+        <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format ":date_long" }}</time>
       {{ end }}
+    </p>
 
-      <div class="prose">
-        {{ .Content }}
-      </div>
-      {{ with .Params.sources }}
-        <section class="sources">
-          <h2>{{ if eq $.Site.Language.Lang "ru" }}Источники{{ else }}Sources{{ end }}</h2>
-          <ul>
-            {{ range . }}
-              <li><a href="{{ . }}">{{ . }}</a></li>
-            {{ end }}
-          </ul>
-        </section>
-      {{ end }}
-    </article>
-  </section>
+    <div class="prose">{{ .Content }}</div>
+    {{ with .Params.sources }}
+      <section class="sources">
+        <h2>{{ i18n "sources" }}</h2>
+        <ul>
+          {{ range . }}
+            <li><a href="{{ . }}">{{ . }}</a></li>
+          {{ end }}
+        </ul>
+      </section>
+    {{ end }}
+  </article>
+  {{ partial "related.html" . }}
 {{ end }}

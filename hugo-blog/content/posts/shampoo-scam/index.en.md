@@ -4,6 +4,7 @@ date: 2026-03-07
 slug: "the-shampoo-scam"
 description: "Why you don't actually need shampoo."
 image: "nopoo.jpg"
+lazyImages: true
 categories:
   - controversial
 tags:
@@ -18,7 +19,7 @@ sources:
   - https://reddit.com/r/NoPoo/
   - https://reddit.com/r/NoPoo/comments/hk1g37/nopoo_no_shampoo_quick_start_guide/
 ---
-_Auto-translated from the original Russian post._
+_Auto-translated from the [original Russian post]({{< relref path="/posts/shampoo-scam" lang="ru" >}})._
 
 Have you ever wondered why shampoos contain so many ingredients? Or why your hair feels so dry right after washing, yet becomes greasy again too quickly? Do you feel like your hair is dry, thin, or lacking volume?
 

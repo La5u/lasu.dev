@@ -5,31 +5,46 @@ title = "Blog"
 timeZone = "Asia/Seoul"
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
-enableGitInfo = true
 disableKinds = ["taxonomy", "term", "section"]
 
-# Use the source file's modification time as the automatic “Updated” date.
+# Set lastmod in front matter for substantive edits. Checkout dates aren't edits.
 [frontmatter]
-  lastmod = [":fileModTime", "lastmod", ":git", "modified", ":default"]
+  lastmod = ["lastmod", "modified", "date"]
 
 [params]
   author = "Lasu Shin"
   ogSiteName = "lasu.dev"
   description = "Articles by Lasu Shin about productivity, technology, health, and digital habits."
+  topics = [
+    { key = "tech", tags = ["ai", "technology", "youtube", "search", "browser-extensions"] },
+    { key = "wellness", tags = ["health", "hair-care", "nutrition", "sleep"] },
+    { key = "time", tags = ["time"] },
+    { key = "everyday", tags = ["consumerism", "sustainability"] },
+    { key = "essays", tags = ["opinion", "language"] },
+  ]
+
 [languages]
   [languages.en]
     weight = 1
     [languages.en.params]
       label = "English"
+      archiveLabel = "All posts in English"
 
   [languages.ru]
     weight = 2
+    title = "Блог"
     [languages.ru.params]
       label = "Русский"
-
-
-# IMPORTANT: publish into repo-root /blog
-
+      archiveLabel = "Все статьи на русском"
+      description = "Статьи Ласу Шина о продуктивности, технологиях, здоровье и цифровых привычках."
 
 [permalinks]
   posts = "/:slug/"
+
+# Keep the diagram's original URL usable by older feed items and bookmarks.
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "content/posts/time-perception/time_perception.jpg"
+  target = "static/you-dont-have-much-time/time_perception.jpg"

@@ -16,8 +16,6 @@ sources:
   - https://www.gwi.com/reports/gen-z
 ---
 
-![Hourglass](sandwatch.jpg)
-
 Global average life expectancy is about 73.8 years. Depending on your current age, the time you have left can be shown like this:
 
 | Age | Years left | Months | Weeks | Days  |
@@ -31,7 +29,7 @@ Global average life expectancy is about 73.8 years. Depending on your current ag
 
 That's fewer than 74 springs, summers, autumns, and winters. That's fewer than 74 birthdays, New Years, and so on.
 
-### Day by day
+## Day by day
 
 In any day, about 1/3 of it (8 hours) goes to sleep.
 

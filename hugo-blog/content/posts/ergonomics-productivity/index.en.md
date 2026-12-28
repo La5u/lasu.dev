@@ -3,6 +3,7 @@ title: "How Ergonomics Affects Productivity"
 date: 2026-01-23
 slug: "how-ergonomics-affects-productivity"
 description: "Poor posture and bad desk ergonomics can reduce productivity and increase musculoskeletal strain."
+image: "posture.jpg"
 tags:
   - ergonomics
   - productivity
@@ -15,7 +16,7 @@ sources:
   - https://doi.org/10.1016/S0169-8141(96)00076-5
 ---
 
-### How Poor Ergonomics Reduces Your Productivity
+## How Poor Ergonomics Reduces Your Productivity
 
 ![picture of correct sitting posture](posture.jpg)
 Poor sitting posture reduces productivity, worsens posture, and causes musculoskeletal symptoms (MSS).

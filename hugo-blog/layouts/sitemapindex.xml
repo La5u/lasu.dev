@@ -1,0 +1,2 @@
+{{- /* The root already indexes /blog/sitemap.xml. It needs a URL set, not a nested index. */ -}}
+{{- partial "sitemap.html" . -}}

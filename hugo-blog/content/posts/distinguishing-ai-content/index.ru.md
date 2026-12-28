@@ -8,12 +8,11 @@ tags:
   - media-literacy
 ---
 Сгенерированный ИИ контент становится всё сложнее отличить от реального с каждым днём. Вот несколько сайтов, которые я рекомендую для практики:
-### Лёгкий уровень:
+## Лёгкий уровень:
 - [WhichFaceIsReal.com](https://whichfaceisreal.com/) - Лица
-### Средний уровень:
-- [Microsoft](https://www.realornotquiz.com/)
+## Средний уровень:
 - [SightEngine](https://sightengine.com/ai-or-not)
 - [AIvsReal](https://ai-vs-real.com/)
-### Сложный уровень:
+## Сложный уровень:
 - [r/isthisai](https://www.reddit.com/r/isthisai/) - обсуждения сообщества
 - [Slopcheck](https://slopcheck.co/) - проверка контента на ИИ

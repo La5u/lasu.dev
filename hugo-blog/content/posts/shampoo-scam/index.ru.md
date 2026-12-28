@@ -4,6 +4,7 @@ date: 2026-03-07
 slug: "the-shampoo-scam"
 description: "Почему вам на самом деле не нужен шампунь."
 image: "nopoo.jpg"
+lazyImages: true
 categories:
   - controversial
 tags:

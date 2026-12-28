@@ -1,0 +1,26 @@
+{{ $archive := partialCached "archive.html" .Site .Lang }}
+{{ $related := slice }}
+{{ with index (where $archive.posts "page.Permalink" .Permalink) 0 }}
+  {{/* Prefer specific matches within a topic. Length is not a subject. */}}
+  {{ $current := . }}
+  {{ $terms := complement (slice "long") .terms }}
+  {{ $best := 0 }}
+  {{ range $archive.posts }}
+    {{ if and (ne $.Permalink .page.Permalink) (intersect $current.topics .topics) }}
+      {{ $score := len (intersect $terms .terms) }}
+      {{ if gt $score $best }}
+        {{ $best = $score }}
+        {{ $related = slice }}
+      {{ end }}
+      {{ if eq $score $best }}{{ $related = $related | append .page }}{{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with first 2 $related }}
+  <aside class="related" aria-labelledby="related-heading">
+    <h2 id="related-heading">{{ i18n "related" }}</h2>
+    <ul>
+      {{ range . }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}
+    </ul>
+  </aside>
+{{ end }}

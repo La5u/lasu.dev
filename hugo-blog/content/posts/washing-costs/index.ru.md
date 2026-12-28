@@ -26,7 +26,7 @@ tags:
 
 [3] https://www.consumer.org.nz/home-and-living/laundry-and-cleaning/washing-machines/3-reasons-why-fabric-softeners-are-a-waste-of-money
 
-[4] https://www.energy.gov/energysaver/laundry
+[4] https://www.energystar.gov/products/clothes_washers
 
 [5] https://www.sciencedirect.com/science/article/pii/S0143720819320431
 

@@ -1,0 +1,18 @@
+{{/* Keep every existing ?category= link, but only offer broad topics in the UI. */}}
+{{ $posts := slice }}
+{{ $available := slice }}
+{{ range (where .RegularPages "Section" "posts").ByDate.Reverse }}
+  {{ $terms := slice }}
+  {{ range .Params.categories }}{{ $terms = $terms | append (lower .) }}{{ end }}
+  {{ range .Params.tags }}{{ $terms = $terms | append (lower .) }}{{ end }}
+  {{ $topics := slice }}
+  {{ range $.Params.topics }}
+    {{ if intersect $terms .tags }}
+      {{ $topics = $topics | append .key }}
+    {{ end }}
+  {{ end }}
+  {{ $terms = union (uniq $terms) $topics }}
+  {{ $available = union $available $terms }}
+  {{ $posts = $posts | append (dict "page" . "terms" $terms "topics" $topics) }}
+{{ end }}
+{{ return (dict "posts" $posts "available" $available) }}

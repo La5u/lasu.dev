@@ -13,7 +13,7 @@ sources:
   - https://pubmed.ncbi.nlm.nih.gov/8506460/
   - https://www.nkj.ru/archive/articles/20229/
 ---
-_Auto-translated from the original Russian post._
+_Auto-translated from the [original Russian post]({{< relref path="/posts/sleep-better" lang="ru" >}})._
 
 Have you ever wondered why you want to sleep later than adults and children?
 
@@ -23,7 +23,7 @@ According to scientists, the reason is connected to evolution. It prepares teena
 
 But how are you supposed to live if you need to wake up at 6 a.m. for school, which starts at the same time for everyone?
 
-### How to fall asleep earlier
+## How to fall asleep earlier
 
 1. Decide what time you need to go to bed in order to sleep 8-11 hours. For example, if you need to wake up at 6, then you should go to bed at around 9.
 

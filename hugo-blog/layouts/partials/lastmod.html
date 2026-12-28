@@ -1,0 +1,8 @@
+{{/* Hugo can include drafts when computing the home page's Lastmod. */}}
+{{ $modified := .Lastmod }}
+{{ if .IsHome }}
+  {{ with index .Site.RegularPages.ByLastmod.Reverse 0 }}
+    {{ $modified = .Lastmod }}
+  {{ end }}
+{{ end }}
+{{ return $modified }}

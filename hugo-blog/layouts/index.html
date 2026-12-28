@@ -1,55 +1,34 @@
 {{ define "main" }}
+  {{ $archive := partialCached "archive.html" .Site .Lang }}
   <div class="page">
-    <h1 class="h1">Blog</h1>
+    <header class="page-title">
+      <h1>{{ .Site.Title }}</h1>
+      <span class="meta" role="status" aria-atomic="true">
+        <span class="sr-only">{{ i18n "posts" }}</span>
+        <span id="post-count" class="sr-only">{{ len $archive.posts }}</span>
+      </span>
+      {{ with .OutputFormats.Get "RSS" }}
+        <a href="{{ .RelPermalink }}" type="application/rss+xml">RSS</a>
+      {{ end }}
+    </header>
 
-    {{/* Collect unique filter terms from categories and tags */}}
-    {{ $posts := where .Site.RegularPages "Section" "posts" }}
-    {{ $filters := slice }}
-    {{ range $posts }}
-      {{ range .Params.categories }}
-        {{ $filters = $filters | append . }}
+    <div class="cats" role="group" aria-label="{{ i18n "topics" }}" hidden>
+      <button type="button" class="cat-btn" data-filter="all" aria-pressed="true">{{ i18n "all" }}</button>
+      {{ range .Site.Params.topics }}
+        {{ if in $archive.available .key }}
+          <button type="button" class="cat-btn" data-filter="{{ .key }}" aria-pressed="false">{{ i18n .key }}</button>
+        {{ end }}
       {{ end }}
-      {{ range .Params.tags }}
-        {{ $filters = $filters | append . }}
-      {{ end }}
-    {{ end }}
-    {{ $filters = uniq $filters | sort }}
-    {{/* Keep the catch-all category at the end of the filter list. */}}
-    {{ $orderedFilters := slice }}
-    {{ $hasOther := false }}
-    {{ range $filters }}
-      {{ if eq . "Other" }}
-        {{ $hasOther = true }}
-      {{ else }}
-        {{ $orderedFilters = $orderedFilters | append . }}
-      {{ end }}
-    {{ end }}
-    {{ if $hasOther }}{{ $orderedFilters = $orderedFilters | append "Other" }}{{ end }}
-    {{ $filters = $orderedFilters }}
+    </div>
 
-    <ul class="cats">
-      <li><button class="cat-btn is-active" data-filter="all" aria-pressed="true">All</button></li>
-      {{ range $filters }}
-        <li><button class="cat-btn" data-filter="{{ . }}" aria-pressed="false">{{ . }}</button></li>
-      {{ end }}
-    </ul>
-
-    <ul class="posts" id="posts-list">
-      {{ range $posts.ByDate.Reverse }}
-        {{ $terms := slice }}
-        {{ range .Params.categories }}{{ $terms = $terms | append . }}{{ end }}
-        {{ range .Params.tags }}{{ $terms = $terms | append . }}{{ end }}
-        <li data-filters="{{ delimit $terms "|" }}">
-          <a class="postlink" href="{{ .RelPermalink }}">
-            <h2 class="h2">{{ .Title }}</h2>
-            {{ with .Params.description }}<p class="desc">{{ . }}</p>{{ end }}
-            <p class="meta">{{ .Date | time.Format ":date_long" }}</p>
-            {{ with .Params.tags }}
-              <p class="taglist">
-                {{ range . }}<span class="tag">{{ . }}</span>{{ end }}
-              </p>
-            {{ end }}
-          </a>
+    <ul class="posts" id="posts-list" tabindex="-1">
+      {{ range $archive.posts }}
+        <li data-filters="{{ delimit .terms "|" }}">
+          {{ with .page }}
+            <time class="meta" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+            <h2><a class="postlink" href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{ with .Description }}<p class="desc">{{ . }}</p>{{ end }}
+          {{ end }}
         </li>
       {{ end }}
     </ul>
