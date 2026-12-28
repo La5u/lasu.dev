@@ -32,6 +32,23 @@ def check_static_sky(page):
     }""")
 
 
+def check_not_found(browser):
+    # Cloudflare Pages serves the root 404 document at the missing URL.
+    page = browser.new_page(viewport={"width": 320, "height": 640}, java_script_enabled=False)
+    page.route("**/*", serve)
+    missing = "https://portfolio.test/posts/word-lookup/uncensored/"
+    page.route(missing, lambda route: route.fulfill(status=404, path=ROOT / "404.html"))
+    assert page.goto(missing).status == 404
+    expect(page.locator("h1")).to_have_text("Page not found")
+    assert hrefs(page.locator("nav a")) == [
+        "https://portfolio.test" + path for path in ("/", "/projects/", "/extensions/", "/blog/")
+    ]
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.get_by_role("link", name="Home").click()
+    page.wait_for_url("https://portfolio.test/")
+    page.close()
+
+
 def check_scene_loading(browser, roll, script, canvas):
     page = browser.new_page(reduced_motion="no-preference")
     page.route("**/*", serve)
@@ -301,6 +318,7 @@ def check(browser, width):
 if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch()
+        check_not_found(browser)
         check_legal(browser)
         check_scene_loading(browser, 0.05, "**/app.js*", "canvas.snow")
         check_scene_loading(browser, 0.4, "**/app.js*", 'canvas[class="bounce-canvas"]')
