@@ -167,6 +167,9 @@ h1 {
   margin: 1.25rem auto;
   border-radius: 10px;
 }
+.prose figure { margin-inline: 0; text-align: center }
+.prose figure img { margin-block: 0 .4rem }
+.prose figcaption p { margin: 0; font-size: .875rem }
 .prose :is(h2, h3) { margin: 1.4em 0 .6em; color: var(--site-fg) }
 .prose h2 { font-size: clamp(1.375rem, 4vw, 1.625rem) }
 .prose h3 { font-size: 1.25rem }
