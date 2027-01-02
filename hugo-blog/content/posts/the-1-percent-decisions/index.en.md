@@ -30,34 +30,32 @@ tags:
 
 8. **Give your email address a shortcut.** On an iPhone, set `@@` to expand to your address in [Text Replacement](https://support.apple.com/guide/iphone/iph6d01d862/ios). On Android, save your address in [Gboard's personal dictionary](https://support.google.com/pixelphone/thread/234493191/?hl=en) with `eml` as the shortcut. Type `eml` and tap the suggestion.
 
-9. **Move the cursor with the space bar.** On an iPhone, hold it until the keys fade, then slide your finger. On Gboard, swipe left or right along the space bar.
-
-10. **Use loyalty apps only for necessities**, like groceries at the cheapest store.
+9. **Use loyalty apps only for necessities**, like groceries at the cheapest store.
 
 ## In the kitchen
 
-11. **Weigh what you take out of the jar.** Need 30 g of peanut butter? Put the open jar on the scale, zero it and scoop until the display reads −30 g.
+10. **Weigh what you take out of the jar.** Need 30 g of peanut butter? Put the open jar on the scale, zero it and scoop until the display reads −30 g.
 
-12. **Rinse the sauce jar into the pan.** If the recipe calls for water, pour some into the jar, screw the lid back on and shake. Pour the last of the sauce into the pan.
+11. **Rinse the sauce jar into the pan.** If the recipe calls for water, pour some into the jar, screw the lid back on and shake. Pour the last of the sauce into the pan.
 
-13. **Use a reusable water bottle.** Never buy disposable plastic you don't need.
+12. **Use a reusable water bottle.** Never buy disposable plastic you don't need.
 
 ## Around the house
 
-14. **Switch from laundry capsules to powder.** It's cheaper per wash and you control the dose. [Details]({{< relref path="/posts/washing-costs" >}}).
+13. **Switch from laundry capsules to powder.** It's cheaper per wash and you control the dose. [Details]({{< relref path="/posts/washing-costs" >}}).
 
-15. **Reuse bags and containers.** Use bags as bin liners and save boxes and containers for gifts.
+14. **Reuse bags and containers.** Use bags as bin liners and save boxes and containers for gifts.
 
-16. **Replace incandescent and halogen bulbs with LEDs.** A [9 W LED](https://energyinfo.oregon.gov/blog/2016/08/31/residential-lighting-todays-bulbs-are-more-energy-efficient-than-ever) gives you about as much light as a 60 W incandescent bulb (800 lumens). For evening lamps, choose [warm white (2700 K)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548/) and keep the light low before bed.
+15. **Replace incandescent and halogen bulbs with LEDs.** A [9 W LED](https://energyinfo.oregon.gov/blog/2016/08/31/residential-lighting-todays-bulbs-are-more-energy-efficient-than-ever) gives you about as much light as a 60 W incandescent bulb (800 lumens). For evening lamps, choose [warm white (2700 K)](https://pmc.ncbi.nlm.nih.gov/articles/PMC8929548/) and keep the light low before bed.
 
 ## Personal care
 
-17. **Learn to cut your own hair.** It's cheaper, and with practice it will be faster. No trip to the barber, no waiting for your turn.
+16. **Learn to cut your own hair.** It's cheaper, and with practice it will be faster. No trip to the barber, no waiting for your turn.
 
-18. **[Skip shampoo]({{< relref path="/posts/shampoo-scam" >}}).** Wash your hair with water and massage your scalp.
+17. **[Skip shampoo]({{< relref path="/posts/shampoo-scam" >}}).** Wash your hair with water and massage your scalp.
 
-19. **Use less toothpaste.** Here's what a [pea-sized amount](https://humberandnorthyorkshire.icb.nhs.uk/wp-content/uploads/2026/05/Oral-Health-Training-for-Adults-in-Care-Homes-PHE-Presentation.pdf#page=15) looks like.
+18. **Use less toothpaste.** Here's what a [pea-sized amount](https://humberandnorthyorkshire.icb.nhs.uk/wp-content/uploads/2026/05/Oral-Health-Training-for-Adults-in-Care-Homes-PHE-Presentation.pdf#page=15) looks like.
 
     {{< figure src="toothpaste.jpg" width="240" height="160" alt="A pea-sized amount of toothpaste on a toothbrush beside a ruler" caption="[© Crown copyright 2025](https://www.gov.uk/government/publications/delivering-better-oral-health-an-evidence-based-toolkit-for-prevention/chapter-9-fluoride#fluorides-and-the-risk-of-dental-fluorosis) · [OGL v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/)" >}}
 
-20. **Brushing [once a day](https://pubmed.ncbi.nlm.nih.gov/16355646/) instead of twice saves 12 hours a year.** Spend [two minutes brushing thoroughly](https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/) before bed. People who brush less than twice a day [get more cavities on average](https://pubmed.ncbi.nlm.nih.gov/27334438/).
+19. **Brushing [once a day](https://pubmed.ncbi.nlm.nih.gov/16355646/) instead of twice saves 12 hours a year.** Spend [two minutes brushing thoroughly](https://www.nhs.uk/live-well/healthy-teeth-and-gums/how-to-keep-your-teeth-clean/) before bed.
