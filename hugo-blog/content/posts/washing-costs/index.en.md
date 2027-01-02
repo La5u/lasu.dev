@@ -1,7 +1,6 @@
 ---
 title: "Save Money on Laundry and Make Your Clothes Last Longer"
 date: 2026-07-17
-draft: true
 slug: "washing-costs"
 description: "How to save money on laundry and make your clothes last longer."
 tags:

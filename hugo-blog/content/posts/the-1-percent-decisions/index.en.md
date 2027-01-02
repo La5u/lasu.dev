@@ -1,7 +1,6 @@
 ---
 title: "The 1% Decisions"
 date: 2027-01-01
-draft: true
 slug: "the-1-percent-decisions"
 tags:
   - productivity
